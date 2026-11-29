@@ -3,6 +3,7 @@ import { useDados } from '../lib/dados.jsx'
 import { addDias, dataCurta, dataLonga, deIso, hoje, isoDia, DIAS_CURTOS } from '../lib/util.js'
 import { Botao, Field, Icone, Vazio, useToast } from '../components/ui.jsx'
 import Exercicio from '../components/Exercicio.jsx'
+import { metaDoDia } from '../lib/progressao.js'
 import { marcarTreino } from '../lib/treinoHabito.js'
 import { Cabecalho } from './Shell.jsx'
 
@@ -102,26 +103,37 @@ function TreinoDoDia({ iso, plano }) {
 
 function ExercicioDia({ ex, iso, treino, garantirTreino, aberto, aoAbrir }) {
   const { d, salvar } = useDados()
+  const toast = useToast()
   const serie = treino ? d.treino_series.find((s) => s.treino_id === treino.id && s.exercicio_id === ex.id) : null
+  // meta de hoje: vem do último treino (progressão automática)
+  const meta = metaDoDia(d, ex, iso)
+  const ultimo = meta.ult
+  const proximo = ex.proximo_id ? d.exercicios.find((e) => e.id === ex.proximo_id) : null
+  const [confirmando, setConfirmando] = useState(false)
   const [vals, setVals] = useState(() => {
     const base = serie?.valores?.length ? serie.valores.map(String) : []
-    while (base.length < ex.alvo.length) base.push('')
+    while (base.length < meta.series) base.push('')
     return base
   })
   const [cargas, setCargas] = useState(() => {
     const base = (serie?.cargas || []).map(fmtKg)
-    while (base.length < vals.length || base.length < ex.alvo.length) base.push('')
+    while (base.length < vals.length || base.length < meta.series) base.push('')
     return base
   })
   const [nota, setNota] = useState(serie?.nota || '')
-  // último registro deste exercício antes do dia
-  const anteriores = d.treinos.filter((t) => t.dia < iso).sort((a, b) => b.dia.localeCompare(a.dia))
-  let ultimo = null
-  for (const t of anteriores) {
-    const s = d.treino_series.find((x) => x.treino_id === t.id && x.exercicio_id === ex.id && x.valores.length)
-    if (s) { ultimo = { dia: t.dia, valores: s.valores, cargas: s.cargas || [] }; break }
-  }
   const unidade = ex.medida === 'segundos' ? 's' : 'rep.'
+  const metaTxt = ex.usa_carga && meta.cargas.length
+    ? fmtFeito(meta.valores, ex.medida, meta.cargas)
+    : `${fmtSeries(meta.valores, ex.medida)}${ex.medida === 'reps' ? ' rep.' : ''}`
+
+  // troca este exercício pelo do próximo nível (no mesmo lugar do treino)
+  async function subirNivel() {
+    if (!proximo) return
+    const a = await salvar('exercicios', { id: proximo.id, ativo: true, ordem: ex.ordem, plano_id: ex.plano_id })
+    const b = a && await salvar('exercicios', { id: ex.id, ativo: false })
+    if (a && b) toast(`Subiu de nível: agora é ${proximo.nome}!`)
+    setConfirmando(false)
+  }
   const feitas = vals.filter((v) => Number(v) > 0).length
 
   async function gravar(novos = vals, novaNota = nota, novasCargas = cargas) {
@@ -152,9 +164,10 @@ function ExercicioDia({ ex, iso, treino, garantirTreino, aberto, aoAbrir }) {
         {!aberto && <Exercicio desenho={ex.desenho} nome={ex.nome} largura={72} />}
         <span className="exercicio-nome">
           <strong>{ex.nome}</strong>
-          <span className="suave">{ex.foco ? `${ex.foco} · ` : ''}Meta: {fmtSeries(ex.alvo, ex.medida)}{ex.medida === 'reps' && ex.usa_carga ? ' rep.' : ''}</span>
+          <span className="suave">{ex.foco ? `${ex.foco} · ` : ''}Meta de hoje: {metaTxt}</span>
         </span>
-        <span className={`tag ${feitas >= ex.alvo.length ? 'tag-verde' : ''}`}>{feitas}/{ex.alvo.length} séries</span>
+        {meta.pronto ? <span className="tag tag-nivel">Subir de nível</span>
+          : <span className={`tag ${feitas >= meta.series ? 'tag-verde' : ''}`}>{feitas}/{meta.series} séries</span>}
       </button>
       {aberto && (
         <div className="exercicio-corpo">
@@ -164,11 +177,11 @@ function ExercicioDia({ ex, iso, treino, garantirTreino, aberto, aoAbrir }) {
               {vals.map((v, i) => (
                 <label key={i} className="serie">
                   <span>Série {i + 1}</span>
-                  <input type="text" inputMode="numeric" value={v} placeholder={String(ex.alvo[i] ?? ex.alvo[ex.alvo.length - 1])}
+                  <input type="text" inputMode="numeric" value={v} placeholder={String(meta.valores[i] ?? meta.valores[meta.valores.length - 1])}
                     onChange={(e) => mudar(i, e.target.value)} onBlur={() => gravar()} aria-label={`Série ${i + 1}, ${unidade}`} />
                   <span className="suave">{unidade}</span>
                   {ex.usa_carga && <>
-                    <input type="text" inputMode="decimal" className="input-carga" value={cargas[i] || ''} placeholder={ultimo?.cargas?.[i] != null ? fmtKg(ultimo.cargas[i]) : 'kg'}
+                    <input type="text" inputMode="decimal" className="input-carga" value={cargas[i] || ''} placeholder={meta.cargas[i] != null ? fmtKg(meta.cargas[i]) : 'kg'}
                       onChange={(e) => mudarCarga(i, e.target.value)} onBlur={() => gravar()} aria-label={`Série ${i + 1}, carga em kg`} />
                     <span className="suave">kg</span>
                   </>}
@@ -180,6 +193,17 @@ function ExercicioDia({ ex, iso, treino, garantirTreino, aberto, aoAbrir }) {
               </div>
             </div>
             <div className="caixas-ex">
+              {meta.pronto && proximo && (
+                <div className="caixa caixa-nivel">
+                  <strong>Pronto para subir de nível</strong>
+                  <span>Você fez {ex.faixa_max}{ex.medida === 'segundos' ? ' s' : ''} em todas as séries. O próximo nível é <b>{proximo.nome}</b>: ele entra no lugar deste exercício a partir de agora.</span>
+                  {confirmando
+                    ? <span className="linha-botoes"><button type="button" className="btn btn-primario btn-peq" onClick={subirNivel}>Confirmar troca</button><button type="button" className="btn btn-sec btn-peq" onClick={() => setConfirmando(false)}>Agora não</button></span>
+                    : <span className="linha-botoes"><button type="button" className="btn btn-primario btn-peq" onClick={() => setConfirmando(true)}>Subir para {proximo.nome}</button></span>}
+                </div>
+              )}
+              {meta.subiuCarga && <div className="caixa caixa-nivel"><strong>A carga sobe hoje</strong><span>Você completou {ex.faixa_max} repetições em todas as séries. Hoje: {fmtKg(meta.cargas[0])} kg, começando com {ex.faixa_min ?? meta.valores[0]} repetições.</span></div>}
+              {ex.faixa_max != null && <div className="caixa"><strong>Progressão</strong><span>Faixa de {ex.faixa_min ?? 1} a {ex.faixa_max}{ex.medida === 'segundos' ? ' s' : ' repetições'}.{ex.usa_carga ? ` Fez ${ex.faixa_max} em todas as séries? A carga sobe ${fmtKg(ex.passo_kg)} kg.` : ''}{proximo && !meta.pronto ? ` Próximo nível: ${proximo.nome}, ao chegar em ${ex.faixa_max}${ex.medida === 'segundos' ? ' s' : ''} em todas as séries.` : ''}</span></div>}
               <div className="caixa"><strong>Último treino</strong><span>{ultimo ? `${dataCurta(deIso(ultimo.dia))}: ${fmtFeito(ultimo.valores, ex.medida, ultimo.cargas)}` : 'Primeiro registro'}</span></div>
               {ex.como_fazer && <div className="caixa"><strong>Como fazer</strong><span>{ex.como_fazer}</span></div>}
               {ex.dica && <div className="caixa caixa-dica"><strong>Dica para hoje</strong><span>{ex.dica}</span></div>}
