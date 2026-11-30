@@ -23,7 +23,7 @@ export default function Tarefas() {
   let lista = d.tarefas
   if (filtro === 'proximas') lista = lista.filter((t) => !t.feita && t.dia && t.dia >= iso && t.dia <= limite)
   if (filtro === 'sem-dia') lista = lista.filter((t) => !t.feita && !t.dia)
-  if (filtro === 'atrasadas') lista = lista.filter((t) => !t.feita && t.dia && t.dia < iso)
+  if (filtro === 'atrasadas') lista = lista.filter((t) => !t.feita && !t.todo_fixo_id && t.dia && t.dia < iso)
   if (filtro === 'feitas') lista = lista.filter((t) => t.feita).sort((a, b) => String(b.feita_em).localeCompare(String(a.feita_em))).slice(0, 60)
   else lista = [...lista].sort((a, b) => (a.dia || '').localeCompare(b.dia || '') || String(a.inicio || '99').localeCompare(String(b.inicio || '99')) || b.prioridade - a.prioridade)
 

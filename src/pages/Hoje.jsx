@@ -49,7 +49,8 @@ export default function Hoje() {
   const folga = folgaEm(d, iso)
   const itens = itensDoDia(d, dia)
   const soltas = tarefasSemHora(d, dia)
-  const atrasadas = !ehHoje ? [] : d.tarefas.filter((t) => !t.feita && t.dia && t.dia < iso).sort((a, b) => a.dia.localeCompare(b.dia))
+  // to-dos diários (↻) não acumulam em "Ficaram para trás": cada dia já ganha o seu
+  const atrasadas = !ehHoje ? [] : d.tarefas.filter((t) => !t.feita && !t.todo_fixo_id && t.dia && t.dia < iso).sort((a, b) => a.dia.localeCompare(b.dia))
   const feitos = itens.filter((i) => i.feito).length + soltas.filter((t) => t.feita).length
   const total = itens.length + soltas.length
   const h = agora.getHours() + agora.getMinutes() / 60
