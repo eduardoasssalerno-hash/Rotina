@@ -49,7 +49,7 @@ def ARMADILHA(t):
 
 # ---------------------------------------------------------------- capa
 P("Revisão dos erros do treino · Micro II", atit)
-P("1 hora antes da substitutiva · aula de discriminação de preços + um exercício novo para cada erro", asub)
+P("≈ 1h10 antes da substitutiva · aula de discriminação de preços + um exercício novo para cada erro", asub)
 CALL("<b>Como usar:</b> leia a explicação de cada bloco e faça o exercício logo em seguida, sem olhar a resolução. "
      "Os números são novos, mas cada exercício ataca um erro exato do seu treino (está escrito qual). "
      "As respostas eu mando no chat, à parte, para você conferir no fim de cada bloco. "
@@ -58,9 +58,26 @@ T([["Bloco", "Assunto", "Onde você errou no treino", "Tempo"],
    ["1", "Discriminação de preços (aula)", "Lista 2, Q16 e Q18 em branco", "25 min"],
    ["2", "Imposto no monopólio", "Lista 2, Q12 a Q14 em branco", "8 min"],
    ["3", "Elasticidade, markup e Lerner", "Lista 2, Q9a e Q9b", "5 min"],
-   ["4", "Excedente, peso morto e preço máximo", "Lista 2, Q15a a Q15f", "12 min"],
-   ["5", "Oferta da firma, lucro e indústria", "Lista 1, Q7, Q13 e Q14", "10 min"]],
+   ["4", "Excedentes (aula), peso morto e preço máximo", "Lista 2, Q3c e Q15; Lista 1, Q13c", "17 min"],
+   ["5", "Oferta da firma, lucro, indústria e gráfico", "Lista 1, Q7, Q13 e Q14", "13 min"]],
   [1.4 * cm, 5.6 * cm, 7.2 * cm, 2.8 * cm])
+
+AH3("Mapa: cada erro do treino e o exercício que treina ele")
+T([["Erro no treino", "Exercício"],
+   ["L2 Q16 e Q18 em branco: discriminação (CMg constante e crescente, preço único, multa)", "D1, D2"],
+   ["L2 Q12 a Q14 em branco: imposto no monopólio (linear e elasticidade constante)", "I1, I2"],
+   ["L2 Q9a e 9b: CMg pela elasticidade, markup e Lerner", "M1"],
+   ["L2 Q15a e 15b: altura do triângulo do EC; lucro competitivo faltando", "X1, E1a, E1b"],
+   ["L2 Q3c e Q15c: peso morto não calculado ou com área errada", "X1, E1c"],
+   ["L2 Q15d a 15f: preço máximo (teto = demanda × teto = CMg)", "X1, E1d, E1e"],
+   ["L1 Q13c: excedente do produtor faltando", "X1, O1b"],
+   ["L1 Q7a e Q14b: oferta sem isolar y; preço de encerramento", "O1a, O2a"],
+   ["L1 Q7b e Q13c: sinais ao subtrair o custo; contas", "O1b, O1e"],
+   ["L1 Q7d e Q13d: preço de longo prazo (mín CMe) e livre entrada", "O1c, O1d, O2d"],
+   ["L1 Q14c: somar as ofertas das firmas (indústria)", "O1d, O2b"],
+   ["L1 Q14d: F que zera o lucro", "O2c"],
+   ["L1 Q13a: gráfico do CMe em formato de U", "O2d"]],
+  [13.6 * cm, 3.4 * cm], s=quad)
 
 # ---------------------------------------------------------------- bloco 1
 story.append(Spacer(1, 6))
@@ -166,7 +183,42 @@ EX("M1", "Lista 2, Q9 (os três itens)",
     ("d", "Outro monopolista tem CMg = 18 e |ε| = 1,5. Que preço ele cobra?")], 5)
 
 # ---------------------------------------------------------------- bloco 4
-AH("Bloco 4 · Excedente, peso morto e preço máximo (12 min)")
+AH("Bloco 4 · Excedentes, peso morto e preço máximo (17 min)")
+P("<b>Excedente é ganho, medido em dinheiro.</b> Toda troca gera um ganho para quem compra e outro para quem vende. "
+  "O peso morto é o ganho que deixou de existir porque algumas trocas não aconteceram.")
+T([["Conceito", "O que é", "Como calcular (curvas retas)"],
+   ["Excedente do consumidor (EC)", "Quanto o consumidor aceitava pagar menos o que pagou, somado em todas as unidades compradas.",
+    "Área <b>abaixo da demanda e acima do preço</b>, até a Q vendida. Triângulo: (intercepto da demanda − P) × Q / 2."],
+   ["Excedente do produtor (EP)", "Quanto a firma recebe menos o custo de cada unidade (o CMg), somado.",
+    "Área <b>acima do CMg e abaixo do preço</b>, até Q. Atalho que sempre vale: <b>EP = RT − CV</b>."],
+   ["Lucro", "EP menos o custo fixo.", "π = EP − CF = RT − CT."],
+   ["Excedente total (W)", "Ganho da sociedade.", "W = EC + EP."],
+   ["Peso morto (PM)", "O que se perde em relação à concorrência.",
+    "W(concorrência) − W(situação). Com retas: triângulo entre a demanda e o CMg, da Q vendida até a Q competitiva."]],
+  [3.6 * cm, 5.6 * cm, 7.8 * cm], s=quad)
+AH3("Exemplo resolvido (5 min)")
+P("Demanda P = 50 − Q; oferta (CMg) = 10 + Q; custo fixo 30.")
+UL(["<b>Concorrência:</b> 50 − Q = 10 + Q → Q = 20 e P = 30.",
+    "EC = (50 − 30)·20/2 = <b>200</b>. Altura = intercepto (50) − preço (30). Não é o preço!",
+    "EP = triângulo entre P = 30 e o CMg, que vai de 10 (em Q = 0) até 30 (em Q = 20): (30 − 10)·20/2 = <b>200</b>. "
+    "Conferindo pelo atalho: RT = 600 e CV = 10Q + Q²/2 = 400, então EP = 200. Lucro = 200 − 30 = 170.",
+    "W = 200 + 200 = 400, e não há peso morto.",
+    "<b>Preço máximo de 20</b> (abaixo dos 30): a firma produz onde 20 = 10 + Q → Q = 10. Nessa quantidade, o "
+    "consumidor aceitaria pagar 50 − 10 = 40.",
+    "EC = triângulo (50 − 40)·10/2 = 50 <b>+ retângulo</b> (40 − 20)·10 = 200 → <b>250</b>. O retângulo existe "
+    "porque quem conseguiu comprar pagou 20 por algo que valia 40 para ele.",
+    "EP = (20 − 10)·10/2 = 50. W = 300. Peso morto = 400 − 300 = <b>100</b> = (40 − 20)·(20 − 10)/2."])
+REGRA("<b>Nos três casos que caem:</b> monopólio (Q menor que a competitiva), preço máximo e discriminação, faça sempre "
+      "a mesma coisa: ache a Q vendida, o preço pago e o preço que o consumidor aceitaria pagar nessa Q. Depois desenhe: "
+      "o EC fica entre a demanda e o preço, o EP entre o preço e o CMg, e o peso morto é o triângulo que sobra até a Q "
+      "competitiva. Na discriminação perfeita, o EC é zero e tudo vira EP.")
+EX("X1", "Lista 2, Q15a e 15b (altura do EC), Q3c (peso morto), Q15e (retângulo do teto) e Lista 1, Q13c (EP)",
+   "Demanda P = 60 − 2Q e CMg = 2Q (sem custo fixo). Para cada caso, dê Q, P, EC, EP e peso morto:",
+   [("a", "Concorrência perfeita."),
+    ("b", "Preço máximo de 20 imposto a esse mercado competitivo."),
+    ("c", "Um monopolista com esse mesmo CMg."),
+    ("d", "Esse monopolista com discriminação perfeita (1º grau).")], 11)
+AH3("Agora o preço máximo no monopólio")
 REGRA("• <b>EC</b> = triângulo entre a demanda e o preço: (intercepto da demanda − P) × Q / 2.<br/>"
       "• <b>Peso morto</b> = triângulo entre a demanda e o CMg, da Q do monopólio até a Q competitiva: "
       "(P_mon − CMg(Q_mon)) × (Q_comp − Q_mon) / 2.<br/>"
@@ -190,7 +242,7 @@ EX("E1", "Lista 2, Q15 inteira",
     ("e", "Preço máximo de 40: Q, lucro, EC e peso morto. (Cuidado: aqui o EC tem um retângulo além do triângulo.)")], 12)
 
 # ---------------------------------------------------------------- bloco 5
-AH("Bloco 5 · Oferta da firma, lucro e indústria (10 min)")
+AH("Bloco 5 · Oferta da firma, lucro, indústria e gráfico (13 min)")
 REGRA("• Oferta da firma competitiva: P = CMg, <b>escrita como y em função de p</b>, valendo só acima do mínimo do CVMe.<br/>"
       "• <b>Preço de encerramento</b> = mínimo do CVMe. <b>Preço de longo prazo</b> = mínimo do CMe.<br/>"
       "• Oferta da indústria com n firmas iguais: S(p) = n·y(p). Depois iguale à demanda.<br/>"
@@ -208,13 +260,19 @@ EX("O1", "Lista 1, Q7, Q13 e Q14",
     ("d", "Há 50 firmas iguais e a demanda é D(p) = 800 − 10p. Ache o preço de equilíbrio. Vão entrar ou sair firmas? "
           "Para que preço o mercado tende?"),
     ("e", "Treino de sinal: simplifique π = 30y − (y² + 6y + 20).")], 11)
+EX("O2", "Lista 1, Q14 (expoente geral, indústria e F) e Q13a (gráfico em U)",
+   "Cada firma tem C(y) = y^a + F, com a > 1.",
+   [("a", "Escreva a oferta y(p) da firma para um a qualquer. Depois faça para a = 3."),
+    ("b", "Com a = 2, há 20 firmas iguais e a demanda é D(p) = 66 − p. Ache o preço e a quantidade de cada firma."),
+    ("c", "Qual F faz o lucro de cada firma ser zero nesse equilíbrio?"),
+    ("d", "Com esse F, desenhe CMg, CVMe e CMe de uma firma. Marque o mínimo do CMe. O que ele tem a ver com o item b?")], 11)
 
 AH("Checklist para levar na cabeça")
 UL(["Discriminação: RMg₁ = RMg₂ = CMg; preço pela demanda de cada mercado; o menos elástico paga mais.",
     "Preço único: somar demandas em Q, achar a quebra e conferir se o preço está no trecho certo.",
     "Imposto: linear sobe t/2; elasticidade constante sobe t/(1 − 1/|ε|).",
     "Com elasticidade: CMg = P(1 − 1/|ε|). Lerner = 1/|ε|.",
-    "EC: altura = intercepto − P. Peso morto: entre demanda e CMg.",
+    "EC: altura = intercepto − P (com teto e escassez, + retângulo). EP = RT − CV. Peso morto: entre demanda e CMg.",
     "Teto abaixo do preço competitivo: teto = CMg.",
     "Oferta: isole y. Encerramento = mín CVMe. Longo prazo = mín CMe. Indústria = n·y(p).",
     "Ao subtrair o custo, troque o sinal de tudo."])

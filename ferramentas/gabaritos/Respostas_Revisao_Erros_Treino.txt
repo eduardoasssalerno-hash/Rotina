@@ -34,3 +34,15 @@ O1  C = 2y² + 8y + 50
  c) CMe = 2y + 8 + 50/y → y = 5 → p = 28.
  d) S(p) = 50(p − 8)/4 = 12,5p − 100 = 800 − 10p → p = 40, Q = 400 (8 por firma). Lucro 78 > 0 → entram firmas; preço tende a 28.
  e) π = −y² + 24y − 20.
+
+X1  P = 60 − 2Q, CMg = 2Q
+ a) Concorrência: 60 − 2Q = 2Q → Q = 15, P = 30; EC = (60 − 30)·15/2 = 225; EP = 30·15/2 = 225; PM = 0 (W = 450).
+ b) Teto 20: 20 = 2Q → Q = 10; o consumidor aceitaria 40; EC = (60 − 40)·10/2 + (40 − 20)·10 = 100 + 200 = 300; EP = 20·10/2 = 100; PM = (40 − 20)·(15 − 10)/2 = 50 (W = 400).
+ c) Monopólio: 60 − 4Q = 2Q → Q = 10, P = 40; EC = (60 − 40)·10/2 = 100; EP = RT − CV = 400 − 100 = 300; PM = 50.
+ d) Discriminação perfeita: Q = 15; EC = 0; EP = 450; PM = 0.
+
+O2  C = y^a + F
+ a) CMg = a·y^(a−1) = p → y = (p/a)^(1/(a−1)). Com a = 3: y = (p/3)^(1/2) = √(p/3).
+ b) a = 2: y = p/2; S = 20·p/2 = 10p = 66 − p → p = 6, Q = 60, y = 3 por firma.
+ c) π = 6·3 − (9 + F) = 9 − F = 0 → F = 9.
+ d) CMg = 2y (reta pela origem), CVMe = y (reta pela origem, abaixo do CMg), CMe = y + 9/y (formato de U). Mínimo do CMe em y = 3, CMe = 6: é exatamente o preço do item b. Por isso o lucro é zero (equilíbrio de longo prazo).
