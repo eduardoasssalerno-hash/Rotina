@@ -1,0 +1,36 @@
+RESPOSTAS da Revisão dos erros do treino (Micro II, 30/11/2026) — feitas pelo Claude. NÃO publicar no site.
+
+D1  P1 = 30 − Q1, P2 = 20 − Q2, C = 10 + 4Q
+ a) RMg1 = 30 − 2Q1 = 4 → Q1 = 13, P1 = 17. RMg2 = 20 − 2Q2 = 4 → Q2 = 8, P2 = 12. π = 17·13 + 12·8 − 10 − 4·21 = 223.
+ b) Q1 = 30 − P, Q2 = 20 − P. P ≥ 20: Q = 30 − P. P < 20: Q = 50 − 2P → P = 25 − Q/2; RMg = 25 − Q = 4 → Q = 21, P = 14,5 (< 20, trecho certo).
+    Q1 = 15,5; Q2 = 5,5; π = (14,5 − 4)·21 − 10 = 210,5.
+ c) Mercado 1 paga mais (17 > 12): |ε1| = 17/13 ≈ 1,31 < |ε2| = 12/8 = 1,5 (menos elástico paga mais).
+ d) EC com discriminação = 84,5 + 32 = 116,5; sem = 120,125 + 15,125 = 135,25 → maior sem discriminação.
+
+D2  c = Q², p1 = 90 − q1, p2 = 120 − q2
+ a) RMg1 = 90 − 2q1, RMg2 = 120 − 2q2 → q2 = q1 + 15. 90 − 2q1 = 2(2q1 + 15) → q1 = 10, q2 = 25, Q = 35 (CMg = 70).
+    p1 = 80, p2 = 95. π = 800 + 2.375 − 1.225 = 1.950.
+ b) Q = 210 − 2p (p ≤ 90) → p = 105 − Q/2; RMg = 105 − Q = 2Q → Q = 35, p = 87,5 (≤ 90, ok). q1 = 2,5; q2 = 32,5. π = 87,5·35 − 1.225 = 1.837,5.
+ c) EC com discriminação = 50 + 312,5 = 362,5; sem = 3,125 + 528,125 = 531,25. Produção total igual (35).
+ d) F > 1.950 − 1.837,5 = 112,5.
+
+I1  a) Antes: 120 − 4Q = 20 → Q = 25, P = 70. Depois: 120 − 4Q = 30 → Q = 22,5, P = 75.  b) Subiu 5 = 10/2.
+I2  a) Antes 30/(3/4) = 40; depois 36/(3/4) = 48; sobe 8 (= 6 × 4/3).  b) 20 → 30: sobe 10 (= 5 × 2).
+    c) O preço é um múltiplo fixo do custo (markup); o imposto entra no custo e é multiplicado.
+
+M1  a) CMg = 60(1 − 1/3) = 40.  b) Lerner = 1/3 ≈ 33%; markup sobre CMg = 20/40 = 50%.
+    c) π = (60 − 35)·500 = 12.500 (o fixo já está no CMe).  d) P = 18/(1 − 1/1,5) = 18/(1/3) = 54.
+
+E1  C = 100 + Q², CMg = 2Q, P = 96 − 2Q
+ a) 96 − 4Q = 2Q → Q = 16, P = 64; π = 1.024 − 356 = 668; EC = (96 − 64)·16/2 = 256.
+ b) 96 − 2Q = 2Q → Q = 24, P = 48; π = 1.152 − 676 = 476; EC = (96 − 48)·24/2 = 576.
+ c) CMg(16) = 32 → PM = (64 − 32)·(24 − 16)/2 = 128.
+ d) Teto 56 (entre 48 e 64): Q = demanda(56) = 20; π = 1.120 − 500 = 620; EC = (96 − 56)·20/2 = 400; PM = (56 − 40)·(24 − 20)/2 = 32.
+ e) Teto 40 (< 48): 40 = 2Q → Q = 20; π = 800 − 500 = 300; EC = (96 − 56)·20/2 + (56 − 40)·20 = 400 + 320 = 720; PM = 32.
+
+O1  C = 2y² + 8y + 50
+ a) CMg = 4y + 8 → y(p) = (p − 8)/4 para p ≥ 8; encerramento = mín CVMe = mín(2y + 8) = 8.
+ b) y = 8; π = 320 − (128 + 64 + 50) = 78; EP = 320 − 192 = 128.
+ c) CMe = 2y + 8 + 50/y → y = 5 → p = 28.
+ d) S(p) = 50(p − 8)/4 = 12,5p − 100 = 800 − 10p → p = 40, Q = 400 (8 por firma). Lucro 78 > 0 → entram firmas; preço tende a 28.
+ e) π = −y² + 24y − 20.
