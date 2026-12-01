@@ -1,0 +1,114 @@
+{
+ "tarefa_id": "bd50ff57-8e91-48c6-8869-edf2d59cff9d",
+ "arquivo": "Correcao_Treino_Substitutiva_Micro_II",
+ "atividade": "Treino para a substitutiva (Listas 1 e 2)",
+ "materia": "Microeconomia II",
+ "data": "30/11/2026",
+ "nota": 5.6,
+ "nota_portugues": 7,
+ "minutos_real": null,
+ "nota_tempo": "Feito sem estudar antes, como diagnóstico. A nota vale só para as 7 questões feitas (Lista 1: 2, 7, 13 e 14; Lista 2: 3, 9 e 15), cada uma com o mesmo peso. As questões 12, 13, 14, 16 e 18 da Lista 2 ficaram em branco e não entram na nota (com elas, daria 3,3). Gabarito oficial da professora; na 15e ele dá excedente do consumidor 256, mas a conta certa é 252.",
+ "bem": "Curvas de custo a partir de c(y): CMg, CMe e CVMe certos, com o mínimo do custo médio pela derivada (Lista 1 Q2 inteira e Q13a). Monopólio básico: RMg = CMg, p = CMg para a eficiência e peso morto zero na discriminação perfeita (Lista 2 Q3 e 15a). Lucro do monopolista na 15a e o lucro pela fórmula (P − CMe)·y na 9c.",
+ "mal": "Oferta da firma: isolar y em função de p e dar o preço de encerramento (mínimo do CVMe). Lucro: cuidado com sinais e contas (Q7b, Q13c). Excedente: o triângulo vai do intercepto da demanda até o preço. Elasticidade e markup: CMg = P(1 − 1/|ε|). Peso morto: área entre a demanda e o CMg. Preço máximo abaixo do preço de monopólio: a firma iguala o teto ao CMg. Ainda falta ver imposto no monopólio (12 a 14) e discriminação de 3º grau (16 e 18).",
+ "questoes": [
+  {
+   "numero": "L1 · 2",
+   "status": "certo",
+   "tipo": "calculo",
+   "valor": 1.0,
+   "pontos": "1,43 de 1,43",
+   "enunciado": "c(y) = y² + 10y + 100. a) Produto do CMe mínimo e o CMe mínimo; b) CMe em y = 4 e se deve aumentar ou diminuir a produção.",
+   "sua_resposta": "a) CMe = y + 10 + 100/y; derivada zero dá y = 10 e CMe = 30. b) CMe(4) = 39; deve aumentar a produção.",
+   "comentario": "Perfeita, nos dois itens.",
+   "resolucao": "a) y = 10 e CMe mínimo = 30.\nb) CMe(4) = 39 > 30; aumentar a produção em direção a y = 10."
+  },
+  {
+   "numero": "L1 · 7",
+   "status": "parcial",
+   "tipo": "calculo",
+   "valor": 0.44,
+   "pontos": "0,63 de 1,43",
+   "enunciado": "C(y) = 8y² + 20y + 800, concorrência perfeita. a) Oferta de curto prazo e preço de encerramento; b) π(p); c) y e lucro com p = 100; d) preço mínimo de longo prazo e por que o lucro tende a zero.",
+   "sua_resposta": "a) p = 16y + 20. b) π = 16y² + 20y − 8y² + 20y + 800 = 8y² + 40y + 800. c) y = 5 e π = 1.200. d) y = 10 e Pmín = 160; lucro zero “pois o lucro que recebemos é igual aos custos do preço”.",
+   "comentario": "a) A condição p = CMg está certa, mas a oferta é y em função de p, e faltou o preço de encerramento. b) Na hora de subtrair o custo, todos os sinais trocam: − (8y² + 20y + 800) = − 8y² − 20y − 800. c) y = 5 certo; o lucro errou por causa do b. d) y = 10 certo, mas 80 + 20 + 80 = 180, não 160. A explicação precisa falar da livre entrada.",
+   "resolucao": "a) y(p) = (p − 20)/16 para p ≥ 20; y = 0 se p < 20. Preço de encerramento = mínimo do CVMe = 8y + 20 → 20.\nb) π = (16y + 20)y − (8y² + 20y + 800) = 8y² − 800 → π(p) = (p − 20)²/32 − 800.\nc) y = 5 e π = 500 − 1.100 = −600 (prejuízo).\nd) CMe = 8y + 20 + 800/y; mínimo em y = 10 → p = 180. Com lucro positivo entram firmas, a oferta aumenta e o preço cai até o CMe mínimo, onde o lucro econômico é zero."
+  },
+  {
+   "numero": "L1 · 13",
+   "status": "parcial",
+   "tipo": "calculo",
+   "valor": 0.6,
+   "pontos": "0,85 de 1,43",
+   "enunciado": "c(y) = 4y² + 400. a) CMg, CMe, CVMe e gráfico; b) oferta de curto prazo; c) y, lucro e excedente do produtor com p = 100; d) livre entrada: preço e lucro.",
+   "sua_resposta": "a) CMg = 8y, CMe = 4y + 400/y, CVMe = 4y, com gráfico de retas. b) p = 8y. c) y = 12,5 e π = 1.250 − 4·(12,5)² − 400 = 693,75. d) Equilíbrio de longo prazo com P = CMe e lucro zero.",
+   "comentario": "a) As fórmulas estão certas; no gráfico, o CMe tem formato de U (mínimo em y = 10, CMe = 80), não é uma reta caindo. b) Certo; o ideal é escrever y = p/8. c) y certo, mas 4·(12,5)² = 625 e não 156,25; faltou o excedente do produtor. d) A ideia está certa; faltou dizer que entram firmas e que o preço cai até 80.",
+   "resolucao": "b) y = p/8.\nc) y = 12,5; π = 1.250 − 625 − 400 = 225; EP = RT − CV = 1.250 − 625 = 625.\nd) Entram firmas, a oferta aumenta e o preço cai até o CMe mínimo: p = 80 (y = 10 por firma), lucro econômico zero."
+  },
+  {
+   "numero": "L1 · 14",
+   "status": "parcial",
+   "tipo": "calculo",
+   "valor": 0.59,
+   "pontos": "0,84 de 1,43",
+   "enunciado": "C(y) = y^a + F. a) CMg, CVMe, CFMe e CMe; b) oferta; c) 100 produtores, a = 2 e D(p) = 102 − p: preço de equilíbrio; d) F que zera o lucro.",
+   "sua_resposta": "a) CMg = a·y^(a−1), CVMe = y^(a−1), CFMe = F/y, CMe = y^(a−1) + F/y. b) p = a·y^(a−1). c) a = 2 → p = 2y (parou aqui). d) π = 2y² − y² − F → F = y², y = √F.",
+   "comentario": "a) Certo. b) Faltou isolar y. c) Faltou o passo da indústria: somar as 100 ofertas e igualar à demanda. d) A equação F = y² está certa; com y = 1 (do item c) dá F = 1.",
+   "resolucao": "b) y = (p/a)^(1/(a−1)).\nc) Cada firma: y = p/2. Indústria: S(p) = 100·(p/2) = 50p. 50p = 102 − p → p = 2 e Q = 100 (y = 1 por firma).\nd) π = 2·1 − (1 + F) = 0 → F = 1."
+  },
+  {
+   "numero": "L2 · 3",
+   "status": "parcial",
+   "tipo": "calculo",
+   "valor": 0.81,
+   "pontos": "1,16 de 1,43",
+   "enunciado": "p(y) = 100 − 2y e CMg = 20. a) Produção e preço do monopólio; b) situação eficiente; c) peso morto; d) peso morto com discriminação perfeita.",
+   "sua_resposta": "a) RMg = 100 − 4y = 20 → y = 20 e P = 60. b) p = CMg → y = 40 e P = 20. c) Gráfico, sem a conta. d) Peso morto zero, porque cada consumidor compra pelo preço que está disposto a pagar.",
+   "comentario": "a, b e d certos. c) O gráfico está no caminho; faltou calcular a área do triângulo entre a demanda e o CMg, de y = 20 até y = 40.",
+   "resolucao": "c) Peso morto = (40 − 20)·(60 − 20)/2 = 400."
+  },
+  {
+   "numero": "L2 · 9",
+   "status": "errado",
+   "tipo": "calculo",
+   "valor": 0.25,
+   "pontos": "0,36 de 1,43",
+   "enunciado": "Monopolista produz 800 e cobra R$ 40. a) Com ε = −2, o CMg; b) markup sobre o CMg; c) CMe = 15 e custo fixo 2.000: lucro.",
+   "sua_resposta": "a) Usou ε = Δd/Δp e chegou a P = 39,5. b) “Só usar a fórmula do markup” (sem conta). c) π = (39,5 − 15)·800 = 19.600.",
+   "comentario": "a) Aqui a elasticidade entra pela fórmula do monopolista, não pela definição de variação: CMg = P(1 − 1/|ε|). O preço já é dado (40). b) Ficou sem conta. c) O método (P − CMe)·y está certo; errou só porque usou 39,5 no lugar de 40. O custo fixo já está dentro do CMe.",
+   "resolucao": "a) CMg = 40·(1 − 1/2) = 20.\nb) P = CMg/(1 − 1/|ε|) = 2·CMg: o preço é o dobro do CMg (markup de 100% sobre o CMg; índice de Lerner = 1/|ε| = 50%).\nc) π = (40 − 15)·800 = 20.000."
+  },
+  {
+   "numero": "L2 · 15",
+   "status": "parcial",
+   "tipo": "calculo",
+   "valor": 0.26,
+   "pontos": "0,37 de 1,43",
+   "enunciado": "C = 100 − 5Q + Q² e P = 55 − 2Q. a) Monopólio: P, Q, lucro e EC; b) concorrência (P = CMg); c) peso morto; d), e), f) preço máximo de 27, 23 e 12.",
+   "sua_resposta": "a) Q = 10, P = 35, π = 200, EC = 175. b) Q = 15, P = 25, EC = 167,5. c) 12,5. d) Q = 14; “não altera o EC”. e) Q = 11, EC = 126,5, perda 61. f) Q = 21,5, EC = 129, perda 58,5.",
+   "comentario": "a) Q, P e lucro certos. O EC é o triângulo entre o intercepto da demanda (55) e o preço: altura 55 − 35 = 20, não 35. b) Q e P certos; faltou o lucro e o EC tem o mesmo erro de altura. c) O peso morto é a área entre a demanda e o CMg, de Q = 10 a 15. d) Q = 14 certo, mas o teto (27) está abaixo do preço de monopólio (35), então muda tudo. e) e f) Com teto abaixo do preço competitivo (25), a firma produz onde teto = CMg (oferta), não onde teto = demanda.",
+   "resolucao": "a) EC = (55 − 35)·10/2 = 100.\nb) π = 375 − 250 = 125; EC = (55 − 25)·15/2 = 225.\nc) CMg(10) = 15 → PM = (35 − 15)·(15 − 10)/2 = 50.\nd) P = 27, Q = 14, EC = 196, π = 152, PM = 2.\ne) 23 = 2Q − 5 → Q = 14; π = 96; EC = 252; PM = 2.\nf) 12 = 2Q − 5 → Q = 8,5; π = −27,75; EC = 293,25; PM = 84,5."
+  }
+ ],
+ "portugues": [
+  {
+   "trecho": "A empresa deve aumentar o produção poso reduzir o custo médio",
+   "correcao": "A empresa deve aumentar a produção para reduzir o custo médio",
+   "explicacao": "“A produção” (feminino) e “para” (finalidade)."
+  },
+  {
+   "trecho": "O lucro econômico é zero pois, o lucro que recebemos é igual aos custos do preço",
+   "correcao": "O lucro econômico é zero, pois o preço é igual ao custo médio",
+   "explicacao": "A vírgula vem antes de “pois”, não depois. E vale nomear os conceitos (preço e custo médio) em vez de “custos do preço”."
+  },
+  {
+   "trecho": "Não altera o Ec uma vez que preço máximo acima do preço ele não muda nada",
+   "correcao": "Não altera o EC, uma vez que um preço máximo acima do preço de mercado não muda nada",
+   "explicacao": "Vírgula antes de “uma vez que” e sem o “ele” repetindo o sujeito. (Aqui o conteúdo também estava errado: o teto de 27 fica abaixo dos 35.)"
+  },
+  {
+   "trecho": "o peso morto acredito que seja zero os indivíduos comprarão e venderão com preços desejados",
+   "correcao": "Acredito que o peso morto seja zero, pois cada consumidor compra pelo preço máximo que está disposto a pagar",
+   "explicacao": "Faltava ligar as duas ideias (“pois”). A frase também fica mais precisa ao falar do preço máximo de cada consumidor."
+  }
+ ]
+}
