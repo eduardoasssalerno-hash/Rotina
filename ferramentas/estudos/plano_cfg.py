@@ -350,9 +350,8 @@ G = [["Horário", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
      ["9h30–12h00", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b> (até 12h30)", "Perna na academia"],
      ["12h00–12h30", "Almoço", "Almoço", "Almoço", "Almoço", "Almoço", "Almoço", ""],
      ["13h00–19h00", "Estágio", "Estágio", "Estágio", "Estágio", "Estágio", "Livre", "Livre"],
-     ["19h00–21h00", "Vôlei", "", "Vôlei", "", "Livre", "Livre", "Livre"],
-     ["20h00–21h00", "", "Pilates", "", "Pilates", "", "", ""],
-     ["21h15–22h00", "", "TOEFL (opcional)", "", "TOEFL (opcional)", "", "", ""],
+     ["19h30–20h30", "Jantar", "Jantar", "Jantar", "Jantar", "Jantar", "Livre", "Livre"],
+     ["20h30–21h30", "TOEFL (opcional)", "TOEFL (opcional)", "TOEFL (opcional)", "TOEFL (opcional)", "Livre", "Livre", "Livre"],
      ["23h30–0h", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir"]]
 story.append(tabela(G, [2.3 * cm] + [2.07 * cm] * 7, fs=7.6))
 P("O treino de calistenia e a pliometria passam das 6h para as 8h15. Para dormir 8 horas e acordar às 8h, o ideal "
@@ -364,7 +363,7 @@ P("Próximos passos", h3)
 B("Hoje: diagnóstico de 30 questões (o PDF já está com você). Me mande as letras e os chutes.")
 B("Sábado, 05/12: fazer a inscrição no ANBIMA Edu e marcar a prova para <b>quinta, 04/02/2027</b> (pagar em até 7 dias).")
 B("Segunda, 07/12: Aulas A01 e A02 (SFN, taxas e índices).")
-B("TOEFL: fica nas noites de terça e quinta, depois do pilates, se você quiser estudar os dois juntos.")
+B("TOEFL: sem o vôlei e o pilates, as noites de segunda a quinta (20h30–21h30) ficam livres para ele, se você quiser estudar os dois juntos.")
 bloco = story[n0:]; del story[n0:]; story.append(KeepTogether(bloco))
 
 
