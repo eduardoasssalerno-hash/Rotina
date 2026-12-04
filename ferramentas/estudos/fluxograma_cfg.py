@@ -26,7 +26,7 @@ for sem, (a, b) in {1: (1, 10), 2: (11, 16), 3: (17, 20), 4: (21, 26), 5: (27, 3
     for n in range(a, b + 1): SEM[f"A{n:02d}"] = sem
 
 COLUNAS = [
- ("02 · ECONOMIA", "5% · 3 questões", [("A01", "SFN e reguladores", "T"), ("A02", "Taxas e índices: Selic, DI, IPCA", "T"),
+ ("02 · Economia", "5% · 3 questões", [("A01", "SFN e reguladores", "T"), ("A02", "Taxas e índices: Selic, DI, IPCA", "T"),
                                        ("A03", "Câmbio, política fiscal e micro", "T")]),
  ("01 · QUANTITATIVOS", "10% · 6 questões", [("A04", "Juros e taxas equivalentes", "C"), ("A05", "Anuidades e perpetuidades", "C"),
                                              ("A06", "Estatística de carteiras", "C"), ("A07", "Inferência e regressão", "C")]),
@@ -62,43 +62,37 @@ SETAS = [("A01", "A08"), ("A02", "A13"), ("A04", "A05"), ("A04", "A13"), ("A05",
          ("A23", "A24"), ("A24", "A28"), ("A26", "A27"), ("A30", "A31"), ("A31", "A33"), ("A09", "A39"),
          ("A37", "A38"), ("A38", "A42"), ("A15", "A34")]
 
+NAVY = colors.HexColor("#14213D"); TXT2 = colors.HexColor("#5B6475"); LINHA = colors.HexColor("#C9D1DE")
+FUNDO = colors.HexColor("#F6F8FB")
+# cor do tipo: (forte, clara)
+TIPO = {"C": (colors.HexColor("#2F5FA8"), colors.HexColor("#E8F0FB"), "Cálculo"),
+        "T": (colors.HexColor("#B07A12"), colors.HexColor("#FBF3E2"), "Teoria"),
+        "N": (colors.HexColor("#2C7A4B"), colors.HexColor("#E7F4EC"), "Norma"),
+        "S": (colors.HexColor("#C0392B"), colors.HexColor("#FBEAE8"), "Simulado")}
+PESO = [5, 10, 15, 15, 15, 10, 5, 5, 15, 10, 10, None]  # peso (%) mostrado na barra de cada coluna
+
 c = canvas.Canvas(SAIDA, pagesize=(W, H))
 c.setTitle("Fluxograma das aulas da CFG por segmento da prova")
-c.setFillColor(CREME); c.rect(0, 0, W, H, fill=1, stroke=0)
-# padrão leve de hexágonos, como no fluxo do CAECO
-c.setStrokeColor(colors.HexColor("#EFE2D0")); c.setLineWidth(0.4)
-r = 0.55 * cm
-y = 0
-while y < H + r:
-    x = 0 if int(y / (r * 1.5)) % 2 == 0 else r * 0.866
-    while x < W + r:
-        pts = [(x + r * cos(a), y + r * sin(a)) for a in [i * 3.14159 / 3 + 3.14159 / 6 for i in range(6)]]
-        p = c.beginPath(); p.moveTo(*pts[0])
-        for q in pts[1:]: p.lineTo(*q)
-        p.close(); c.drawPath(p, stroke=1, fill=0)
-        x += r * 1.732
-    y += r * 1.5
+c.setFillColor(colors.white); c.rect(0, 0, W, H, fill=1, stroke=0)
 
+mx = 1.3 * cm
 # título
-c.setFillColor(MARROM); c.roundRect(6.5 * cm, H - 3.3 * cm, W - 13 * cm, 2.4 * cm, 0.8 * cm, fill=1, stroke=0)
-c.setFillColor(colors.white); c.setFont("DVB", 17)
-c.drawCentredString(W / 2, H - 1.9 * cm, "FLUXO DE ESTUDO DA CFG ANBIMA · 43 AULAS POR SEGMENTO DA PROVA")
-c.setFont("DV", 11)
-c.drawCentredString(W / 2, H - 2.7 * cm, "Programa Detalhado vigente desde 30/07/2026 · prova alvo: quinta, 04/02/2027 · "
-                                         "60 questões, 42 acertos para passar")
-# selo
-c.saveState(); c.translate(2.9 * cm, H - 2.0 * cm); c.rotate(18)
-c.setFillColor(VERM); c.roundRect(-2.2 * cm, -0.75 * cm, 4.4 * cm, 1.5 * cm, 0.3 * cm, fill=1, stroke=0)
-c.setFillColor(colors.white); c.setFont("DVB", 11); c.drawCentredString(0, 0.12 * cm, "PROVA EM")
-c.drawCentredString(0, -0.42 * cm, "04/02/2027"); c.restoreState()
+c.setFillColor(NAVY); c.setFont("DVB", 24); c.drawString(mx, H - 2.0 * cm, "Fluxo de estudo da CFG")
+c.setFillColor(TXT2); c.setFont("DV", 11)
+c.drawString(mx, H - 2.75 * cm, "43 aulas organizadas pelos segmentos da prova · setas = o que vem antes · "
+                                "número da semana no canto de cada aula")
+# cartão da prova (canto direito)
+bw = 7.2 * cm
+c.setFillColor(NAVY); c.roundRect(W - mx - bw, H - 3.0 * cm, bw, 1.75 * cm, 0.35 * cm, fill=1, stroke=0)
+c.setFillColor(colors.HexColor("#C9D6EE")); c.setFont("DV", 8.5); c.drawString(W - mx - bw + 0.45 * cm, H - 1.75 * cm, "PROVA")
+c.setFillColor(colors.white); c.setFont("DVB", 15); c.drawString(W - mx - bw + 0.45 * cm, H - 2.55 * cm, "Qui, 04/02/2027")
+c.setFillColor(colors.HexColor("#C9D6EE")); c.setFont("DV", 8.5); c.drawRightString(W - mx - 0.45 * cm, H - 1.75 * cm, "42 acertos de 60")
 
-# colunas
-mx = 1.0 * cm; gap = 0.32 * cm; n = len(COLUNAS)
+gap = 0.38 * cm; n = len(COLUNAS)
 cw = (W - 2 * mx - gap * (n - 1)) / n
-topo_banner = H - 4.1 * cm
-bh_head, bh_body, vgap = 0.75 * cm, 2.1 * cm, 0.62 * cm
-pos = {}
-caixas = []
+topo = H - 4.0 * cm
+bh, vgap = 2.95 * cm, 0.6 * cm
+pos = {}; caixas = []
 
 
 def quebra(txt, fonte, tam, larg):
@@ -110,84 +104,93 @@ def quebra(txt, fonte, tam, larg):
     linhas.append(atual); return linhas
 
 
+def cabeca(i, x, nome, sub):
+    # nome do segmento + barra fina com o peso
+    c.setFillColor(NAVY); fb = 8.6
+    while stringWidth(nome, "DVB", fb) > cw: fb -= 0.2
+    c.setFont("DVB", fb); c.drawString(x, topo, nome)
+    c.setFillColor(TXT2); fs = 7.2
+    while stringWidth(sub, "DV", fs) > cw: fs -= 0.2
+    c.setFont("DV", fs); c.drawString(x, topo - 0.42 * cm, sub)
+    c.setFillColor(colors.HexColor("#E6EAF1")); c.roundRect(x, topo - 0.78 * cm, cw, 0.12 * cm, 0.06 * cm, fill=1, stroke=0)
+    if PESO[i]:
+        c.setFillColor(NAVY); c.roundRect(x, topo - 0.78 * cm, cw * PESO[i] / 15, 0.12 * cm, 0.06 * cm, fill=1, stroke=0)
+
+
 for i, (nome, sub, aulas) in enumerate(COLUNAS):
     x = mx + i * (cw + gap)
-    # faixa (banner) do segmento
-    c.setFillColor(MARROM2)
-    p = c.beginPath(); y0 = topo_banner
-    p.moveTo(x - 0.1 * cm, y0); p.lineTo(x + cw + 0.1 * cm, y0); p.lineTo(x + cw - 0.15 * cm, y0 - 0.6 * cm)
-    p.lineTo(x + cw + 0.1 * cm, y0 - 1.2 * cm); p.lineTo(x - 0.1 * cm, y0 - 1.2 * cm); p.lineTo(x + 0.15 * cm, y0 - 0.6 * cm)
-    p.close(); c.drawPath(p, fill=1, stroke=0)
-    c.setFillColor(colors.white); fb = 8.3
-    while stringWidth(nome, "DVB", fb) > cw - 0.3 * cm: fb -= 0.2
-    c.setFont("DVB", fb); c.drawCentredString(x + cw / 2, y0 - 0.5 * cm, nome)
-    fsb = 6.8
-    while stringWidth(sub, "DV", fsb) > cw - 0.3 * cm: fsb -= 0.2
-    c.setFont("DV", fsb); c.drawCentredString(x + cw / 2, y0 - 0.95 * cm, sub)
-    yb = y0 - 1.75 * cm
+    NOMES = ["02 Economia", "01 Quantitativos", "05 Mercados I", "05 Mercados II", "05 Mercados III", "06 Carteiras",
+             "03 e 04 Empresas", "07 e 08 Investidor", "09 e 10 Alocação", "12 Legislação", "11 Ética", "Simulados"]
+    SUBS = ["5% · 3 questões", "10% · 6 questões", "estrutura e ações", "renda fixa e crédito", "derivativos · 15% no total",
+            "10% · 6 questões", "relatórios e fin. corp. · 5% + 5%", "comport. e IPS · 5% + 5%", "alocação 15% · tecnologia 5%",
+            "10% · 6 questões", "10% · 6 questões", "Rafael Toro"]
+    cabeca(i, x, NOMES[i], SUBS[i])
+    yb = topo - 1.25 * cm
     for cod, titulo, tipo in aulas:
-        top = yb; base_ = top - bh_head - bh_body
-        pos[cod] = (x, base_, cw, bh_head + bh_body)
-        caixas.append((x, top, base_, cod, titulo, tipo))
+        base_ = yb - bh
+        pos[cod] = (x, base_, cw, bh); caixas.append((x, base_, cod, titulo, tipo))
         yb = base_ - vgap
 
-
-def desenha_caixa(x, top, base_, cod, titulo, tipo):
-    if True:
-        c.setFillColor(colors.HexColor("#00000022")); c.rect(x + 0.08 * cm, base_ - 0.08 * cm, cw, bh_head + bh_body, fill=1, stroke=0)
-        c.setFillColor(colors.white); c.setStrokeColor(PRETO); c.setLineWidth(1.1)
-        c.rect(x, base_, cw, bh_head + bh_body, fill=1, stroke=1)
-        c.setFillColor(COR[tipo]); c.rect(x, top - bh_head, cw, bh_head, fill=1, stroke=1)
-        c.setFillColor(colors.white); c.setFont("DVB", 9.2)
-        cab = cod if tipo == "S" else f"{cod} · semana {SEM[cod]}"
-        c.drawCentredString(x + cw / 2, top - bh_head + 0.24 * cm, cab)
-        c.setFillColor(PRETO); fs = 8.8
-        ls = quebra(titulo.upper(), "DVB", fs, cw - 0.3 * cm)
-        while len(ls) > 4 or any(stringWidth(l, "DVB", fs) > cw - 0.2 * cm for l in ls):
-            fs -= 0.3; ls = quebra(titulo.upper(), "DVB", fs, cw - 0.3 * cm)
-        c.setFont("DVB", fs)
-        meio = base_ + bh_body / 2 + len(ls) * fs * 1.2 / 2 - fs * 0.95
-        for k, l in enumerate(ls): c.drawCentredString(x + cw / 2, meio - k * fs * 1.2, l)
-
-# setas de pré-requisito
-c.setStrokeColor(VERM); c.setFillColor(VERM); c.setLineWidth(1.3)
+# setas: curvas suaves cinza, atrás dos cartões
+c.setStrokeColor(LINHA); c.setFillColor(LINHA); c.setLineWidth(1.1)
 
 
-def seta(x1, y1, x2, y2):
-    c.line(x1, y1, x2, y2)
-    ang = atan2(y2 - y1, x2 - x1); L = 0.25 * cm
-    p = c.beginPath(); p.moveTo(x2, y2)
-    p.lineTo(x2 - L * cos(ang - 0.45), y2 - L * sin(ang - 0.45)); p.lineTo(x2 - L * cos(ang + 0.45), y2 - L * sin(ang + 0.45))
+def ponta(x2, y2, ang):
+    L = 0.2 * cm; p = c.beginPath(); p.moveTo(x2, y2)
+    p.lineTo(x2 - L * cos(ang - 0.5), y2 - L * sin(ang - 0.5)); p.lineTo(x2 - L * cos(ang + 0.5), y2 - L * sin(ang + 0.5))
     p.close(); c.drawPath(p, fill=1, stroke=0)
 
 
 for a, b in SETAS:
     xa, ya, wa, ha = pos[a]; xb, yb_, wb, hb = pos[b]
-    if abs(xa - xb) < 1:  # mesma coluna: seta para baixo, entre as caixas
-        seta(xa + wa / 2, ya, xb + wb / 2, yb_ + hb + 0.03 * cm)
+    if abs(xa - xb) < 1:
+        x1, y1, x2, y2 = xa + wa / 2, ya, xb + wb / 2, yb_ + hb + 0.04 * cm
+        c.line(x1, y1, x2, y2); ponta(x2, y2, -3.14159 / 2)
     else:
-        seta(xa + wa, ya + ha * 0.4, xb - 0.03 * cm, yb_ + hb * 0.4)
+        x1, y1 = xa + wa, ya + ha / 2; x2, y2 = xb - 0.05 * cm, yb_ + hb / 2
+        dx = (x2 - x1) * 0.5
+        p = c.beginPath(); p.moveTo(x1, y1); p.curveTo(x1 + dx, y1, x2 - dx, y2, x2, y2); c.drawPath(p, stroke=1, fill=0)
+        ponta(x2, y2, 0)
 
-for cx in caixas: desenha_caixa(*cx)
+# cartões
+for x, base_, cod, titulo, tipo in caixas:
+    forte, clara, rot = TIPO[tipo]
+    c.setFillColor(colors.HexColor("#E9EDF3")); c.roundRect(x + 0.05 * cm, base_ - 0.07 * cm, cw, bh, 0.25 * cm, fill=1, stroke=0)
+    c.setFillColor(colors.white); c.setStrokeColor(colors.HexColor("#DCE2EA")); c.setLineWidth(0.8)
+    c.roundRect(x, base_, cw, bh, 0.25 * cm, fill=1, stroke=1)
+    # código e semana
+    c.setFillColor(forte); c.setFont("DVB", 10.5); c.drawString(x + 0.3 * cm, base_ + bh - 0.6 * cm, cod)
+    if tipo != "S":
+        sem = f"sem. {SEM[cod]}"
+        c.setFillColor(FUNDO); tw = stringWidth(sem, "DV", 7) + 0.3 * cm
+        c.roundRect(x + cw - 0.25 * cm - tw, base_ + bh - 0.72 * cm, tw, 0.4 * cm, 0.2 * cm, fill=1, stroke=0)
+        c.setFillColor(TXT2); c.setFont("DV", 7); c.drawCentredString(x + cw - 0.25 * cm - tw / 2, base_ + bh - 0.6 * cm, sem)
+    # título
+    fs = 8.6; larg = cw - 0.55 * cm
+    ls = quebra(titulo, "DV", fs, larg)
+    while len(ls) > 3 or any(stringWidth(l, "DV", fs) > larg for l in ls):
+        fs -= 0.3; ls = quebra(titulo, "DV", fs, larg)
+    c.setFillColor(NAVY); c.setFont("DV", fs)
+    for k, l in enumerate(ls): c.drawString(x + 0.3 * cm, base_ + bh - 1.15 * cm - k * fs * 1.22, l)
+    # etiqueta do tipo
+    tw = stringWidth(rot, "DVB", 6.6) + 0.36 * cm
+    c.setFillColor(clara); c.roundRect(x + 0.3 * cm, base_ + 0.22 * cm, tw, 0.42 * cm, 0.21 * cm, fill=1, stroke=0)
+    c.setFillColor(forte); c.setFont("DVB", 6.6); c.drawString(x + 0.48 * cm, base_ + 0.36 * cm, rot)
 
-# legenda e notas no rodapé
-ly = 1.2 * cm
-c.setFillColor(colors.white); c.setStrokeColor(PRETO); c.setLineWidth(0.8)
-c.roundRect(mx, ly - 0.45 * cm, 23.5 * cm, 1.5 * cm, 0.2 * cm, fill=1, stroke=1)
-c.setFillColor(MARROM); c.setFont("DVB", 10); c.drawString(mx + 0.35 * cm, ly + 0.3 * cm, "LEGENDA:")
-lx = mx + 2.5 * cm
-for cor, txt in [(AZUL, "CÁLCULO"), (OURO, "TEORIA / CONCEITO"), (VERDE, "NORMA (DECORAR)"), (VERM, "SIMULADO E PROVA")]:
-    c.setFillColor(cor); c.rect(lx, ly + 0.15 * cm, 0.55 * cm, 0.55 * cm, fill=1, stroke=0)
-    c.setFillColor(PRETO); c.setFont("DVB", 9); c.drawString(lx + 0.75 * cm, ly + 0.3 * cm, txt)
-    lx += stringWidth(txt, "DVB", 9) + 1.7 * cm
-c.setStrokeColor(VERM); c.setFillColor(VERM); seta(mx + 0.4 * cm, ly - 0.15 * cm, mx + 1.6 * cm, ly - 0.15 * cm)
-c.setFillColor(PRETO); c.setFont("DV", 8.2)
-c.drawString(mx + 1.9 * cm, ly - 0.25 * cm, "As setas mostram o que precisa vir antes (pré-requisito). "
-             "A semana em cada caixa segue o cronograma do plano.")
-c.setFillColor(MARROM); c.roundRect(W - mx - 14.5 * cm, ly - 0.45 * cm, 14.5 * cm, 1.5 * cm, 0.2 * cm, fill=1, stroke=0)
-c.setFillColor(colors.white); c.setFont("DVB", 9)
-c.drawString(W - mx - 14.2 * cm, ly + 0.3 * cm, "Pesos: 05 e 09 = 15% cada · 01, 06, 11 e 12 = 10% cada · demais = 5% cada")
-c.setFont("DV", 8.2)
-c.drawString(W - mx - 14.2 * cm, ly - 0.25 * cm, "Semanas: 1 = 07/12 · 2 = 14/12 · 3 = 21/12 · 4 = 28/12 · 5 = 04/01 · 6 = 11/01 · 7 = 18/01")
+# legenda
+ly = 1.15 * cm; lx = mx
+c.setFillColor(TXT2); c.setFont("DVB", 8.5); c.drawString(lx, ly, "TIPOS"); lx += 1.3 * cm
+for t in "CTNS":
+    forte, clara, rot = TIPO[t]; tw = stringWidth(rot, "DVB", 8) + 0.5 * cm
+    c.setFillColor(clara); c.roundRect(lx, ly - 0.15 * cm, tw, 0.52 * cm, 0.26 * cm, fill=1, stroke=0)
+    c.setFillColor(forte); c.setFont("DVB", 8); c.drawString(lx + 0.25 * cm, ly, rot); lx += tw + 0.3 * cm
+lx += 0.6 * cm
+c.setStrokeColor(LINHA); c.setFillColor(LINHA); c.setLineWidth(1.1); c.line(lx, ly + 0.1 * cm, lx + 1.1 * cm, ly + 0.1 * cm)
+ponta(lx + 1.1 * cm, ly + 0.1 * cm, 0)
+c.setFillColor(TXT2); c.setFont("DV", 8); c.drawString(lx + 1.4 * cm, ly, "pré-requisito")
+lx += 3.6 * cm
+c.setFillColor(NAVY); c.roundRect(lx, ly + 0.04 * cm, 1.4 * cm, 0.12 * cm, 0.06 * cm, fill=1, stroke=0)
+c.setFillColor(TXT2); c.drawString(lx + 1.65 * cm, ly, "barra sob o segmento = peso na prova (cheia = 15%)")
+c.drawRightString(W - mx, ly, "Semanas: 1 = 07/12 · 2 = 14/12 · 3 = 21/12 · 4 = 28/12 · 5 = 04/01 · 6 = 11/01 · 7 = 18/01")
 c.showPage(); c.save()
 print(SAIDA)
