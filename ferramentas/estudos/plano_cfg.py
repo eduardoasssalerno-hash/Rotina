@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Plano de estudo para a CFG (ANBIMA) — análise do edital e do Programa Detalhado (vigente desde 30/07/2026),
-divisão em 43 aulas e cronograma de 03/12/2026 até a prova (alvo 25/02/2027).
+divisão em 43 aulas e cronograma de 04/12/2026 até a prova (alvo 04/02/2027). Versão 2: prova no começo de fevereiro e acordar às 8h.
 Uso (na raiz do repositório): python3 ferramentas/estudos/plano_cfg.py"""
 import os, sys
 sys.dont_write_bytecode = True
@@ -113,7 +113,7 @@ story = []
 # ------------------------------------------------------------------ 1. Capa e números
 P("Plano de estudo · CFG ANBIMA", h1)
 P("Certificação ANBIMA de Fundamentos em Gestão · análise do edital, divisão do conteúdo em aulas e cronograma "
-  "de 03/12/2026 até a prova (alvo: <b>quinta, 25/02/2027</b>)", sm)
+  "de 04/12/2026 até a prova (alvo: <b>quinta, 04/02/2027</b>) · versão 2, com acordar às 8h", sm)
 story.append(Spacer(1, 0.35 * cm))
 story.append(Cards([("Total de questões", "60", "4 alternativas cada"),
                     ("Mínimo para aprovação", "42 (70%)", "acertos"),
@@ -121,9 +121,9 @@ story.append(Cards([("Total de questões", "60", "4 alternativas cada"),
                     ("Taxa de inscrição", "R$ 475", "até 10x sem juros")]))
 story.append(Spacer(1, 0.3 * cm))
 story.append(Cards([("Aulas no plano", "43", "uma por dia de estudo"),
-                    ("Horas planejadas", "≈ 140 h", "≈ 13 h por semana"),
-                    ("Simulados completos", "5", "+ 1 diagnóstico"),
-                    ("Semanas até a prova", "12", "dom. sempre livre")]))
+                    ("Horas planejadas", "≈ 120 h", "≈ 15 h por semana"),
+                    ("Simulados completos", "5", "Rafael Toro · + diagnóstico"),
+                    ("Semanas até a prova", "9", "dom. sempre livre")]))
 story.append(Spacer(1, 0.3 * cm))
 P("Fontes: Programa Detalhado da CFG (revisado e vigente desde 30/07/2026), Edital dos Exames de Certificação "
   "Profissional ANBIMA (versão 1.6, setembro de 2026) e página da CFG no ANBIMA Edu (consultados em 03/12/2026). "
@@ -134,7 +134,7 @@ B("<b>Sem papel e sem caneta na prova.</b> Só a calculadora da própria platafo
   "cálculo do plano deve ser feito com uma calculadora simples na tela e o mínimo de rascunho: é um treino à parte.")
 B("<b>Prazo de 180 dias</b> depois do pagamento para fazer a prova, e o pagamento vence em 7 dias corridos após a "
   "inscrição. Dá para inscrever agora e marcar a data depois.")
-B("<b>Remarcação até 3 dias úteis antes.</b> Depois disso a data fica definitiva. Isso permite marcar 25/02 e "
+B("<b>Remarcação até 3 dias úteis antes.</b> Depois disso a data fica definitiva. Isso permite marcar 04/02 e "
   "antecipar ou adiar conforme os simulados.")
 B("<b>Sem corte por módulo no material consultado:</b> vale o total de 42 acertos. Isso permite compensar módulos "
   "fracos com os de peso alto, e é a base da estratégia abaixo.")
@@ -162,7 +162,7 @@ dist = [["Módulo", "Peso oficial", "Questões", "Seu ponto de partida", "Horas"
         ["10 · Novas Tecnologias em Finanças", "3%–7%", "3", "Novo · conceitos curtos", "2 h"],
         ["<b>Total</b>", "<b>100%</b>", "<b>60</b>", "Aulas + questões (sem simulados)", "<b>≈ 92 h</b>"]]
 story.append(tabela(dist, [5.6 * cm, 2.0 * cm, 1.8 * cm, 5.2 * cm, 1.8 * cm]))
-P("Horas de aula + exercícios de cada módulo. Os simulados, as correções e as revisões somam mais ≈ 48 h.", sm)
+P("Horas de aula + exercícios de cada módulo. Os simulados, as correções e os dias de reforço somam mais ≈ 28 h.", sm)
 
 P("2. Representação gráfica dos pesos", h2)
 pesos = [("Mercados e Instrumentos Financeiros", "15% · 9 questões", 15, VERDE),
@@ -203,25 +203,24 @@ P("Se as metas baterem: 10 + 21 + 3 + 9 = <b>43 acertos</b>, um acima do mínimo
 # ------------------------------------------------------------------ 4. Método
 P("4. Como o estudo vai funcionar (só simulados e as aulas comigo)", h2)
 story.append(tabela([["Bloco", "Quando", "O que fazer"],
-                     ["Aula do dia (50 min)", "Seg a sex, 7h–7h50", "Me pedir a aula do dia pelo código (ex.: “Aula A13 "
+                     ["Aula do dia (60 min)", "Seg a sex, 9h30–10h30", "Me pedir a aula do dia pelo código (ex.: “Aula A13 "
                       "da CFG”). Ela vem no formato do modelo da página seguinte."],
-                     ["Questões (40 min)", "7h50–8h30", "As 8 a 10 questões no fim da aula, sem consultar. Depois a "
+                     ["Questões (45 min)", "10h30–11h15", "As 8 a 10 questões no fim da aula, sem consultar. Depois a "
                       "correção comentada, que eu dou quando você mandar as respostas."],
-                     ["Revisão espaçada (20 min)", "8h30–8h50", "Refazer os erros das aulas de 1, 3, 7 e 21 dias atrás "
+                     ["Revisão espaçada (30 min)", "11h15–11h45", "Refazer os erros das aulas de 1, 3, 7 e 21 dias atrás "
                       "(o caderno de erros) e passar os flashcards de normas."],
-                     ["Sábado (3 h)", "8h–11h, depois da pliometria", "Uma aula + um mini-simulado da semana (20 questões), "
-                      "ou um simulado completo nas semanas marcadas."],
+                     ["Sábado (3 h)", "9h30–12h30, depois da pliometria", "Uma ou duas aulas + as questões do Simulado 01 (Rafael "
+                      "Toro) dos módulos já estudados, ou um simulado completo nas semanas marcadas."],
                      ["Domingo", "—", "Livre, como você prefere."]], [3.4 * cm, 3.4 * cm, 10.0 * cm]))
 story.append(Spacer(1, 0.25 * cm))
 story.append(caixa("<b>Por que funciona sem livro:</b> a CFG cobra o Programa Detalhado item por item, e cada aula "
                    "abaixo já está amarrada aos números do programa (ex.: 5.4.2.2 marcação na curva). Os simulados "
-                   "mostram onde você erra, e é aí que entram as aulas de reforço das semanas 9 a 11. O risco é a "
+                   "mostram onde você erra, e é aí que entram os dias de reforço das semanas 7 e 8. O risco é a "
                    "parte de normas (módulos 11 e 12): ali, o texto exato importa. Nas aulas eu cito o artigo e o "
                    "capítulo, e vale abrir a norma original quando uma questão de simulado contradisser a aula."))
 story.append(Spacer(1, 0.2 * cm))
-P("<b>Horário que considerei:</b> férias da faculdade de dezembro a fevereiro, estágio das 13h às 19h, treino das 6h "
-  "às 6h45 e domingo livre. Se as aulas da faculdade voltarem antes, o bloco das 7h passa para dentro da aula "
-  "(8h–9h40), como fizemos nas listas.", sm)
+P("<b>Horário que considerei:</b> acordar às 8h, férias da faculdade até fevereiro, estágio das 13h às 19h e domingo "
+  "livre. A agenda completa do dia está na seção 8.", sm)
 
 # ------------------------------------------------------------------ 5. Modelo de aula
 story.append(PageBreak())
@@ -304,58 +303,74 @@ story.append(tabela([["Aula", "Mód.", "Conteúdo (itens do programa)", "Tipo"]]
 
 # ------------------------------------------------------------------ 7. Cronograma
 story.append(PageBreak())
-P("7. Cronograma semana a semana", h2)
-P("Uma aula por dia, de segunda a sábado. Nas semanas de Natal e Ano-Novo, os dias 24, 25 e 31/12 e 01/01 ficam "
-  "livres. No Carnaval, o estágio provavelmente para, e o tempo extra vai para simulado.", tx)
+P("7. Cronograma semana a semana (prova em 04/02/2027)", h2)
+P("Para antecipar em três semanas, o plano passa a ter <b>2h30 por dia</b> (9h30–12h) e coloca <b>duas aulas</b> nos "
+  "dias de assuntos em que você já tem base (Economia e Quant) e nos de conteúdo curto. Nas semanas de Natal e "
+  "Ano-Novo, os dias 24, 25 e 31/12 e 01/01 ficam livres. Os simulados completos são os da Rafael Toro.", tx)
 S = [
  ["Nº", "Datas", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Foco"],
- ["0", "03–05/12", "—", "—", "—", "—", "Inscrever", "Diagnóst.", "Ver de onde você parte"],
- ["1", "07–12/12", "A01", "A02", "A03", "A04", "A05", "A06 + mini", "Economia e Quant"],
- ["2", "14–19/12", "A07", "A08", "A09", "A10", "A11", "A12 + mini", "Fecha Quant · abre 05"],
- ["3", "21–26/12", "A13", "A14", "A15", "Natal", "Natal", "A16 + mini", "Renda fixa e crédito"],
- ["4", "28/12–02/01", "A17", "A18", "A19", "Folga", "Folga", "A20 + mini", "Derivativos"],
- ["5", "04–09/01", "A21", "A22", "A23", "A24", "A25", "A26 + mini", "Carteiras e valuation"],
- ["6", "11–16/01", "A27", "A28", "A29", "A30", "A31", "<b>Simul. 1</b>", "Finanças corp. e IPS"],
- ["7", "18–23/01", "Corrigir S1", "A32", "A33", "A34", "A35", "A36 + mini", "Alocação, ESG, tecnologia"],
- ["8", "25–30/01", "A37", "A38", "A39", "A40", "A41", "A42 + A43", "Legislação e ética"],
- ["9", "01–06/02", "Reforço", "Reforço", "Reforço", "Reforço", "Reforço", "<b>Simul. 2</b>", "Erros do S1 e normas"],
- ["10", "08–13/02", "Carnaval", "<b>Simul. 3</b>", "Corrigir", "Normas", "Normas", "<b>Simul. 4</b>", "Ética e Legislação de novo"],
- ["11", "15–20/02", "Reforço", "Reforço", "<b>Simul. 5</b>", "Corrigir", "Cartões", "Revisão", "Fechar lacunas"],
- ["12", "22–25/02", "Revisão", "Revisão", "Folga", "<b>PROVA</b>", "", "", "Qui, 25/02/2027"],
+ ["0", "04–05/12", "—", "—", "—", "—", "Diagnóst.", "Inscrever", "Ver de onde você parte"],
+ ["1", "07–12/12", "A01+A02", "A03+A04", "A05+A06", "A07+A08", "A09", "A10 + T01", "Economia, Quant, abre 05"],
+ ["2", "14–19/12", "A11", "A12", "A13", "A14", "A15", "A16 + T01", "Ações e renda fixa"],
+ ["3", "21–26/12", "A17", "A18", "A19", "Natal", "Natal", "A20 + T01", "Derivativos"],
+ ["4", "28/12–02/01", "A21+A22", "A23", "A24", "Folga", "Folga", "A25+A26", "Carteiras e valuation"],
+ ["5", "04–09/01", "A27", "A28", "A29", "A30+A31", "A32+A33", "A34 + T01", "Finanças corp., IPS, alocação"],
+ ["6", "11–16/01", "A35+A36", "A37", "A38", "A39", "A40", "A41+A42", "Legislação e ética"],
+ ["7", "18–23/01", "A43", "T01 (resto)", "Normas", "Normas", "Reforço", "<b>Simul. 02</b>", "Fechar o conteúdo"],
+ ["8", "25–30/01", "Corrigir", "Reforço", "<b>Simul. 03</b>", "Corrigir", "Reforço", "<b>Simul. 04</b>", "Erros e normas"],
+ ["9", "01–04/02", "<b>Simul. 05</b>", "Corrigir", "Leve", "<b>PROVA</b>", "", "", "Qui, 04/02/2027"],
 ]
 cw = [0.9 * cm, 2.1 * cm] + [1.72 * cm] * 6 + [3.48 * cm]
 story.append(tabela(S, cw, fs=7.8))
-story.append(Spacer(1, 0.3 * cm))
+P("<b>T01</b> = questões do Simulado 01 da Rafael Toro (a versão com espaço para resolução) dos módulos já estudados, em "
+  "modo aprendizado: pode consultar a aula, mas escreve a resolução e marca o que consultou.", sm)
+story.append(Spacer(1, 0.2 * cm))
 
 P("Simulados e metas", h3)
 story.append(tabela([["Simulado", "Data", "Formato", "Meta"],
-                     ["Diagnóstico", "Sáb 05/12", "30 questões de todos os módulos, sem estudar, sem pressa", "Só medir"],
-                     ["Minis semanais", "Sábados das semanas 1–5 e 7", "20 questões dos módulos da semana", "≥ 70%"],
-                     ["Simulado 1", "Sáb 16/01", "60 questões, 2h30, calculadora da tela", "≥ 36 (60%)"],
-                     ["Simulado 2", "Sáb 06/02", "60 questões, 2h30", "≥ 42 (70%)"],
-                     ["Simulado 3", "Ter 09/02", "60 questões, 2h30", "≥ 44 (73%)"],
-                     ["Simulado 4", "Sáb 13/02", "60 questões, 2h30", "≥ 46 (77%)"],
-                     ["Simulado 5", "Qua 17/02", "60 questões, 2h30", "≥ 46 (77%)"]],
-                    [3.0 * cm, 3.6 * cm, 7.0 * cm, 3.2 * cm]))
+                     ["Diagnóstico (meu)", "Sex 04/12", "30 questões de todos os módulos, sem estudar", "Só medir"],
+                     ["Toro 01 (aprendizado)", "Sábados das semanas 1–5 e ter 19/01", "Por módulo, escrevendo a resolução; pode consultar", "Aprender"],
+                     ["Toro 02", "Sáb 23/01", "60 questões, 2h30, sem consulta, calculadora da tela", "≥ 40 (67%)"],
+                     ["Toro 03", "Qua 27/01", "60 questões, 2h30", "≥ 42 (70%)"],
+                     ["Toro 04", "Sáb 30/01", "60 questões, 2h30", "≥ 44 (73%)"],
+                     ["Toro 05", "Seg 01/02", "60 questões, 2h30", "≥ 46 (77%)"],
+                     ["Toro 06", "Reserva", "Só se adiar a prova", "—"]],
+                    [3.4 * cm, 4.0 * cm, 6.4 * cm, 3.0 * cm]))
 story.append(Spacer(1, 0.25 * cm))
-story.append(caixa("<b>Regra de decisão da data:</b> se os simulados 3 e 4 passarem de 46 acertos, mantenha 25/02 "
-                   "(ou antecipe). Se ficarem entre 42 e 45, mantenha a data e use a semana 11 só nos módulos com mais "
-                   "erros. Se ficarem abaixo de 42, adie 2 a 3 semanas (dá para remarcar até 3 dias úteis antes).",
-                   cor=AMBAR, fundo=colors.HexColor("#FDF3E1")))
+story.append(caixa("<b>Regra de decisão da data:</b> se os simulados 03 e 04 passarem de 44 acertos, mantenha 04/02. "
+                   "Se ficarem entre 40 e 43, adie uma semana (11/02) e use o Toro 06. Se ficarem abaixo de 40, volte "
+                   "para a data do fim de fevereiro. A remarcação vai até 3 dias úteis antes da prova, então decida até "
+                   "sexta, 29/01.", cor=AMBAR, fundo=colors.HexColor("#FDF3E1")))
+
+P("8. Agenda geral (acordando às 8h)", h2)
+G = [["Horário", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"],
+     ["8h00–8h15", "Devocional", "Devocional", "Devocional", "Devocional", "Devocional", "Devocional", "Devocional"],
+     ["8h15–9h00", "Treino", "Treino", "Treino", "Treino", "Treino", "Pliometria", "Livre"],
+     ["9h00–9h30", "Banho, café", "Banho, café", "Banho, café", "Banho, café", "Banho, café", "Banho, café", ""],
+     ["9h30–12h00", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b>", "<b>CFG</b> (até 12h30)", "Perna na academia"],
+     ["12h00–12h30", "Almoço", "Almoço", "Almoço", "Almoço", "Almoço", "Almoço", ""],
+     ["13h00–19h00", "Estágio", "Estágio", "Estágio", "Estágio", "Estágio", "Livre", "Livre"],
+     ["19h00–21h00", "Vôlei", "", "Vôlei", "", "Livre", "Livre", "Livre"],
+     ["20h00–21h00", "", "Pilates", "", "Pilates", "", "", ""],
+     ["21h15–22h00", "", "TOEFL (opcional)", "", "TOEFL (opcional)", "", "", ""],
+     ["23h30–0h", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir", "Dormir"]]
+story.append(tabela(G, [2.3 * cm] + [2.07 * cm] * 7, fs=7.6))
+P("O treino de calistenia e a pliometria passam das 6h para as 8h15. Para dormir 8 horas e acordar às 8h, o ideal "
+  "é deitar por volta das 23h30–0h. O deslocamento até o estágio sai às 12h30; se o trajeto de casa for maior que 30 "
+  "minutos, encurte o bloco de CFG até 11h45 e use o sábado para compensar.", sm)
 
 n0 = len(story)
 P("Próximos passos", h3)
-B("Hoje ou amanhã: decidir a data (sugestão: 25/02/2027) e fazer a inscrição no ANBIMA Edu. Pagar em até 7 dias.")
-B("Sábado, 05/12: diagnóstico de 30 questões. É só me pedir “diagnóstico da CFG”.")
-B("Segunda, 07/12: Aula A01 (SFN).")
-B("TOEFL: este plano usa só o bloco das 7h e os sábados de manhã. Sobra espaço para o TOEFL em outro horário, se "
-  "você quiser estudar os dois juntos.")
+B("Hoje: diagnóstico de 30 questões (o PDF já está com você). Me mande as letras e os chutes.")
+B("Sábado, 05/12: fazer a inscrição no ANBIMA Edu e marcar a prova para <b>quinta, 04/02/2027</b> (pagar em até 7 dias).")
+B("Segunda, 07/12: Aulas A01 e A02 (SFN, taxas e índices).")
+B("TOEFL: fica nas noites de terça e quinta, depois do pilates, se você quiser estudar os dois juntos.")
 bloco = story[n0:]; del story[n0:]; story.append(KeepTogether(bloco))
 
 
 def rodape(c, d):
     c.setFont("DV", 7.5); c.setFillColor(TXT2)
-    c.drawString(1.8 * cm, 1.0 * cm, "Plano de estudo · CFG ANBIMA · Programa Detalhado vigente desde 30/07/2026")
+    c.drawString(1.8 * cm, 1.0 * cm, "Plano de estudo · CFG ANBIMA · versão 2 (prova em 04/02/2027) · Programa Detalhado vigente desde 30/07/2026")
     c.drawRightString(A4[0] - 1.8 * cm, 1.0 * cm, str(d.page))
 
 
