@@ -1,0 +1,35 @@
+GABARITO do Simulado diagnóstico da CFG (feito pelo Claude em 03/12/2026). NÃO publicar no site.
+
+ 1. C  (módulo 01)  (1,01)^12 − 1 = 12,68%. 12% seria juros simples (taxa proporcional).
+ 2. A  (módulo 02)  O CMN é o órgão normativo; o BC e a CVM são supervisores/executores; o Copom define a meta da Selic.
+ 3. D  (módulo 05)  LTN = prefixado sem cupom. LFT = Selic; NTN-B = IPCA + cupom; NTN-F = prefixado com cupom de 10% a.a.
+ 4. B  (módulo 06)  10% + 1,2 × (15% − 10%) = 16%.
+ 5. B  (módulo 09)  Passiva = replicar o benchmark (tracking error baixo, custo baixo).
+ 6. D  (módulo 12)  Lei 6.385/76, art. 27-D. Front running é se antecipar às ordens de clientes.
+ 7. A  (módulo 11)  TCFD = Task Force on Climate-related Financial Disclosures.
+ 8. C  (módulo 05)  Garantia firme: a instituição fica com o saldo não colocado. Melhores esforços: sem esse compromisso.
+ 9. D  (módulo 01)  Perpetuidade: 1.200 / 0,08 = 15.000.
+10. B  (módulo 09)  Estratégica = pesos-alvo de longo prazo (vem do IPS). Tática = desvios temporários em torno deles.
+11. A  (módulo 04)  1.210 / 1,1² = 1.000 → VPL = 0 (a TIR é exatamente 10%).
+12. C  (módulo 06)  Diversificação elimina o risco específico; o sistemático (beta, mercado) permanece.
+13. B  (módulo 07)  Efeito disposição, ligado à aversão à perda da teoria do prospecto.
+14. D  (módulo 08)  Objetivos = retorno e risco. Restrições = horizonte, liquidez, aspectos legais, tributos e circunstâncias especiais.
+15. C  (módulo 05)  Preço e taxa andam em sentidos opostos: taxa maior → valor presente menor.
+16. A  (módulo 12)  Qualificado: acima de R$ 1 milhão. Profissional: acima de R$ 10 milhões.
+17. D  (módulo 03)  AC / PC = 500 / 400 = 1,25. (Liquidez seca seria (500 − 100) / 400 = 1,00.)
+18. B  (módulo 02)  Taxa DI (CDI): operações interbancárias de um dia. A Selic over vem das compromissadas com títulos públicos.
+19. A  (módulo 09)  Filtro negativo = exclusão. Best-in-class escolhe os melhores de cada setor.
+20. C  (módulo 05)  Novo Mercado: capital formado só por ações ON. O Nível 2 permite PN.
+21. D  (módulo 06)  P = D1 / (k − g) = 2 / (0,12 − 0,04) = 25.
+22. B  (módulo 11)  O PRI é uma rede de investidores apoiada pela ONU; a adesão é voluntária.
+23. C  (módulo 08)  PGBL: deduz até 12%, mas o IR incide sobre todo o valor resgatado. VGBL: IR só sobre os rendimentos.
+24. A  (módulo 01)  Com ρ = −1: σ = |0,5 × 10% − 0,5 × 20%| = 5%.
+25. D  (módulo 10)  Sandbox = ambiente experimental supervisionado e temporário.
+26. B  (módulo 05)  Payoff = 25 − 20 = 5; lucro = 5 − 2 = 3.
+27. A  (módulo 11)  Princípio geral dos códigos ANBIMA: transparência e prioridade ao interesse do investidor.
+28. C  (módulo 04)  Split só divide as ações; o patrimônio do acionista não muda. O contrário é o grupamento (inplit).
+29. D  (módulo 12)  As pessoas obrigadas comunicam ao COAF.
+30. B  (módulo 09)  Semi-ativa = ficar perto do índice, com pequenos desvios para tentar superá-lo.
+
+Questões por módulo: 01: 3, 02: 2, 03: 1, 04: 2, 05: 5, 06: 3, 07: 1, 08: 2, 09: 4, 10: 1, 11: 3, 12: 3
+Letras: A: 7, B: 8, C: 7, D: 8
