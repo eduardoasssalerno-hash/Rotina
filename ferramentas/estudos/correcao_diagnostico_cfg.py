@@ -112,6 +112,10 @@ for q in range(1, 61):
     res[q] = "branco" if s is None else ("certo" if s == g else "errado")
 cert = sum(r == "certo" for r in res.values()); bran = sum(r == "branco" for r in res.values())
 erro = 60 - cert - bran; resp = 60 - bran
+chute_ok = sum(1 for q in DUVIDA if res[q] == "certo"); firme = cert - chute_ok
+esper = bran * 0.25  # esperança de acerto chutando os brancos (1 em 4 alternativas)
+total_esp = cert + esper
+fmt = lambda v: f"{v:.2f}".replace(".", ",").rstrip("0").rstrip(",")
 
 h1 = ParagraphStyle("h1", fontName="DVB", fontSize=17, leading=21, textColor=NAVY)
 h2 = ParagraphStyle("h2", fontName="DVB", fontSize=11.5, leading=15, textColor=NAVY, spaceBefore=8, spaceAfter=4)
@@ -140,11 +144,13 @@ class Pilha(Flowable):
     def wrap(self, aw, ah_): self.w = aw; return aw, self.h
     def draw(self):
         c = self.canv; y = 0.45 * cm; hb = 0.42 * cm; x = 0
-        for v, cor, rot in [(cert, VERDE, "certas"), (erro, VERM, "erradas"), (bran, CINZA, "em branco")]:
+        for v, cor, rot in [(firme, VERDE, "firmes"), (chute_ok, AMBAR, "chute"), (esper, colors.HexColor("#7FB79A"), "esperança"),
+                            (erro, VERM, "erradas"), (bran - esper, CINZA, "brancos perdidos")]:
             w = self.w * v / 60
             c.setFillColor(cor); c.rect(x, y, w, hb, fill=1, stroke=0)
-            c.setFillColor(colors.white); c.setFont("DVB", 8)
-            if w > 2 * cm: c.drawCentredString(x + w / 2, y + 0.13 * cm, f"{v} {rot} ({v / 60:.0%})")
+            c.setFillColor(colors.white); c.setFont("DVB", 7.6)
+            txt = f"{fmt(v)} {rot}"
+            if w > stringWidth(txt, "DVB", 7.6) + 0.2 * cm: c.drawCentredString(x + w / 2, y + 0.13 * cm, txt)
             x += w
         # marca da aprovação (42)
         xm = self.w * 42 / 60
@@ -156,7 +162,7 @@ class BarrasModulo(Flowable):
     def __init__(self, linhas): super().__init__(); self.linhas = linhas; self.lh = 0.56 * cm; self.h = len(linhas) * self.lh + 0.55 * cm
     def wrap(self, aw, ah_): self.w = aw; return aw, self.h
     def draw(self):
-        c = self.canv; xl = 5.0 * cm; xr = self.w - 2.2 * cm; bw = xr - xl
+        c = self.canv; xl = 5.0 * cm; xr = self.w - 3.3 * cm; bw = xr - xl
         # grade de 0, 50, 70 e 100%
         for p_ in (0, 50, 70, 100):
             x = xl + bw * p_ / 100
@@ -164,14 +170,18 @@ class BarrasModulo(Flowable):
             if p_ == 70: c.setDash(2, 2)
             c.line(x, 0.35 * cm, x, self.h); c.setDash()
             c.setFillColor(TXT2); c.setFont("DV", 6.8); c.drawCentredString(x, 0.05 * cm, f"{p_}%")
-        for i, (rot, ac, tot, peso) in enumerate(self.linhas):
+        for i, (rot, ac, tot, br) in enumerate(self.linhas):
+            br = br or 0
             y = self.h - (i + 1) * self.lh
             c.setFillColor(NAVY); c.setFont("DV", 8); c.drawRightString(xl - 0.2 * cm, y + 0.16 * cm, rot)
             c.setFillColor(FUNDO); c.rect(xl, y + 0.08 * cm, bw, 0.34 * cm, fill=1, stroke=0)
-            p_ = ac / tot
+            p_ = ac / tot; pe = (ac + br * 0.25) / tot
             cor = VERDE if p_ >= 0.7 else (AMBAR if p_ >= 0.4 else VERM)
+            c.setFillColor(colors.HexColor("#C9D1DE")); c.rect(xl, y + 0.08 * cm, bw * pe, 0.34 * cm, fill=1, stroke=0)
             c.setFillColor(cor); c.rect(xl, y + 0.08 * cm, max(bw * p_, 0.06 * cm), 0.34 * cm, fill=1, stroke=0)
-            c.setFillColor(NAVY); c.setFont("DVB", 8); c.drawString(xr + 0.2 * cm, y + 0.16 * cm, f"{ac}/{tot} · {p_:.0%}")
+            c.setFillColor(NAVY); c.setFont("DVB", 7.8)
+            txt = f"{ac}/{tot} · {p_:.0%}" + (f"  (esp. {pe:.0%})" if br else "")
+            c.drawString(xr + 0.15 * cm, y + 0.16 * cm, txt)
 
 
 def tabela(rows, widths, fs=None):
@@ -190,30 +200,39 @@ story.append(Paragraph("Correção · Diagnóstico da CFG", h1))
 story.append(Paragraph("Simulado 01 da Rafael Toro, feito sem estudar · 04/12/2026 · início às 8h45, pausa das 10h08 às 10h40 · "
                        "corrigido pelo gabarito do curso", sm))
 story.append(Spacer(1, 0.25 * cm))
-story.append(Cards([("Acertos", f"{cert}/60", f"{cert / 60:.0%} da prova", NAVY),
-                    ("Nas que respondeu", f"{cert}/{resp}", f"{cert / resp:.0%} de acerto", AZUL),
-                    ("Em branco", f"{bran}", "contam como erro na prova", CINZA),
-                    ("Para passar faltam", f"{42 - cert}", "acertos (meta: 42 = 70%)", VERM)]))
+story.append(Cards([("Acertos firmes", f"{firme}", "respondeu sabendo", VERDE),
+                    ("Acertos no chute", f"{chute_ok} de {len(DUVIDA)}", "alternativas circuladas", AMBAR),
+                    ("Brancos (esperança)", f"+{fmt(esper)}", f"{bran} brancos × 1/4", CINZA),
+                    ("Nota esperada", f"{fmt(total_esp)}/60", f"{total_esp / 60:.0%} · faltam {fmt(42 - total_esp)} p/ 42", NAVY)]))
+story.append(Spacer(1, 0.15 * cm))
+story.append(Paragraph(f"<b>Nota real pelo gabarito: {cert}/60 ({cert / 60:.0%})</b> = {firme} firmes + {chute_ok} no chute. "
+                       f"<b>Nota esperada: {fmt(total_esp)}/60 ({total_esp / 60:.0%})</b>, somando o que você acertaria, em média, "
+                       f"se chutasse as {bran} em branco (cada chute vale 1/4 de acerto, porque há 4 alternativas). Na prova "
+                       "real não há desconto por erro: <b>nunca deixe em branco</b>.", tx))
 story.append(Spacer(1, 0.25 * cm))
 story.append(Paragraph("Geral", h2)); story.append(Pilha())
+story.append(Paragraph(f"<font color='#2C7A4B'>■</font> firmes {firme} · <font color='#B07A12'>■</font> chute {chute_ok} · "
+                       f"<font color='#7FB79A'>■</font> esperança dos brancos {fmt(esper)} · <font color='#C0392B'>■</font> "
+                       f"erradas {erro} · <font color='#A0A8B8'>■</font> brancos que não renderiam {fmt(bran - esper)}", sm))
 
 linhas = []
 for m in ["05", "09", "01", "06", "11", "12", "02", "03", "04", "07", "08", "10"]:
     qs = [q for q in MOD if MOD[q] == m]; ac = sum(res[q] == "certo" for q in qs)
-    linhas.append((f"{m} · {NOME[m]}", ac, len(qs), None))
+    linhas.append((f"{m} · {NOME[m]}", ac, len(qs), sum(res[q] == "branco" for q in qs)))
 story.append(Paragraph("Por módulo (ordem de peso na prova)", h2)); story.append(BarrasModulo(linhas))
-story.append(Paragraph("Verde ≥ 70% · âmbar 40%–69% · vermelho &lt; 40% · linha tracejada = 70%, o mínimo para passar.", sm))
+story.append(Paragraph("Barra colorida = acertos reais (verde ≥ 70%, âmbar 40%–69%, vermelho &lt; 40%). Cinza-claro = o que "
+                       "a esperança dos brancos somaria. Linha tracejada = 70%, o mínimo para passar.", sm))
 
 cq = [q for q in CALC]; tq = [q for q in range(1, 61) if q not in CALC]
 cc = sum(res[q] == "certo" for q in cq); tt = sum(res[q] == "certo" for q in tq)
 cb = sum(res[q] == "branco" for q in cq); tb = sum(res[q] == "branco" for q in tq)
 story.append(Paragraph("Cálculo × teoria", h2))
-story.append(BarrasModulo([("Cálculo (20 questões)", cc, 20, None), ("Teoria (40 questões)", tt, 40, None)]))
-story.append(Paragraph(f"Em branco: {cb} de cálculo e {tb} de teoria. Questões com a alternativa só circulada (dúvida): "
-                       "9, 12, 52 e 53, das quais só a 9 estava certa.", sm))
+story.append(BarrasModulo([("Cálculo (20 questões)", cc, 20, cb), ("Teoria (40 questões)", tt, 40, tb)]))
+story.append(Paragraph(f"Em branco: {cb} de cálculo e {tb} de teoria. Chutes (alternativa só circulada): 9, 12, 52 e 53; "
+                       "só a 9 acertou.", sm))
 
 story.append(Paragraph("Leitura do resultado", h2))
-for b in ["<b>Ponto de partida normal:</b> 30% sem estudar nada. A meta é 70%; o plano tem 9 semanas para isso.",
+for b in ["<b>Ponto de partida normal:</b> 30% sem estudar nada (36% com a esperança dos brancos). A meta é 70%; o plano tem 9 semanas para isso.",
           "<b>Forte:</b> Economia (3/3) e metade de Quant. Confirma que esses módulos podem ter pouca aula e muita questão.",
           "<b>Onde estão os pontos:</b> Mercados (1/10) e Alocação (4/10) valem 18 questões; Ética e Legislação (1/11) valem "
           "mais 12. É exatamente o foco máximo do plano.",
@@ -226,7 +245,7 @@ for b in ["<b>Ponto de partida normal:</b> 30% sem estudar nada. A meta é 70%; 
 # ------------------------------------------------ questão por questão
 story.append(PageBreak())
 story.append(Paragraph("Questão por questão", h1))
-story.append(Paragraph("✓ certa · ✗ errada · — em branco. A explicação aparece nas erradas e em branco; a aula indicada é onde o "
+story.append(Paragraph("✓ certa · <font color='#B07A12'>✓</font> certa no chute · ✗ errada · — em branco. A explicação aparece nas erradas e em branco; a aula indicada é onde o "
                        "assunto entra no plano.", sm))
 story.append(Spacer(1, 0.2 * cm))
 for m in ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]:
@@ -237,13 +256,14 @@ for m in ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"
         marca = {"certo": "<font color='#2C7A4B'><b>✓</b></font>", "errado": "<font color='#C0392B'><b>✗</b></font>",
                  "branco": "<font color='#5B6475'><b>—</b></font>"}[r]
         s_txt = s + (" (?)" if q in DUVIDA else "")
+        if r == "certo" and q in DUVIDA: marca = "<font color='#B07A12'><b>✓</b></font>"
         rows.append([f"<b>{q:02d}</b>" + (" ·c" if q in CALC else ""), s_txt, GAB[q - 1], marca,
-                     EXP.get(q, "Certa.") if r != "certo" else "Certa."])
+                     EXP.get(q, "Certa.") if r != "certo" else ("Certa, mas no chute: vale revisar." if q in DUVIDA else "Certa.")])
     bloco = [Paragraph(f"{m} · {NOME[m]} — {ac}/{len(qs)} · aulas {AULA[m]}", h2),
              tabela(rows, [1.25 * cm, 1.3 * cm, 1.25 * cm, 0.6 * cm, 13.1 * cm])]
     story.append(KeepTogether(bloco))
 story.append(Spacer(1, 0.2 * cm))
-story.append(Paragraph("·c = questão de cálculo. (?) = alternativa só circulada, que tratei como sua resposta com dúvida.", sm))
+story.append(Paragraph("·c = questão de cálculo. (?) = chute (alternativa só circulada). Em branco = vale 1/4 de acerto na nota esperada.", sm))
 
 
 def rodape(c, d):
