@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "correcao"))
 import base  # noqa: F401
 from PIL import Image as PI
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Flowable, KeepTogether, Image, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Flowable, KeepTogether, Image, Table, TableStyle, PageBreak
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib import colors
 from reportlab.lib.units import cm, mm
@@ -79,11 +79,30 @@ class Linhas(Flowable):
         for k in range(self.n):
             y = self.h - (k + 1) * 0.85 * cm; c.line(0, y, self.w, y)
 
+class GradeCheia(Flowable):
+    """Quadriculado de 5 mm até o fim da página."""
+    def wrap(self, aw, ah_): self.w = aw; self.h = max(ah_ - 0.2 * cm, 2 * cm); return aw, self.h
+    def draw(self):
+        c = self.canv; c.setStrokeColor(colors.HexColor("#CCD8E8")); c.setLineWidth(0.35)
+        n = int(self.w / (5 * mm)); m = int(self.h / (5 * mm))
+        for i in range(n + 1): c.line(i * 5 * mm, self.h - m * 5 * mm, i * 5 * mm, self.h)
+        for j in range(m + 1): c.line(0, self.h - j * 5 * mm, n * 5 * mm, self.h - j * 5 * mm)
+
+
+class LinhasCheias(Flowable):
+    """Linhas pautadas (0,85 cm) até o fim da página."""
+    def wrap(self, aw, ah_): self.w = aw; self.h = max(ah_ - 0.2 * cm, 2 * cm); return aw, self.h
+    def draw(self):
+        c = self.canv; c.setStrokeColor(colors.HexColor("#C8C8C8")); c.setLineWidth(0.5)
+        y = self.h - 0.85 * cm
+        while y > 0: c.line(0, y, self.w, y); y -= 0.85 * cm
+
+
 rot = ParagraphStyle("r", fontName="DV", fontSize=8.5, leading=11, textColor=colors.HexColor("#5B6475"))
 h1 = ParagraphStyle("h1", fontName="DVB", fontSize=17, leading=22, textColor=NAVY)
 tx = ParagraphStyle("tx", fontName="DV", fontSize=9.6, leading=13.5)
 story = [Paragraph(f"CFG · Simulado {num} (Rafael Toro) · versão para estudo", h1),
-         Paragraph("60 questões · espaço de resolução em cada uma: quadriculado nas de cálculo, linhas nas de teoria. "
+         Paragraph("60 questões, uma por página · o resto da folha é para a resolução: quadriculado nas de cálculo, linhas nas de teoria. "
                    "Os QR codes levam aos vídeos de resolução do curso.", rot), Spacer(1, 0.25 * cm)]
 inst = Table([[Paragraph("<b>Modo aprendizado:</b> resolva cada questão escrevendo o raciocínio no espaço (conta ou "
                          "justificativa de por que as outras alternativas estão erradas). Marque <b>?</b> ao lado do número "
@@ -104,10 +123,11 @@ for i, (p, y0, n, t) in enumerate(qs):
     f = f"{tmp}/q{n}.png"; im.save(f)
     w, hh = im.size; largura = A4[0] - 3.4 * cm
     eh_calc = FORCA.get(n, calculo(t)); ncalc += eh_calc
-    espaco = Grade(6.5 * cm) if eh_calc else Linhas(5)
-    story.append(KeepTogether([Image(f, width=largura, height=largura * hh / w), Spacer(1, 3),
-                               Paragraph("Resolução" + (" (cálculo)" if eh_calc else " (por que é essa e não as outras)"), rot),
-                               espaco, Spacer(1, 0.35 * cm)]))
+    # uma questão por página: enunciado no topo e o resto da folha para a resolução
+    if i > 0: story.append(PageBreak())
+    story += [Image(f, width=largura, height=largura * hh / w), Spacer(1, 3),
+              Paragraph("Resolução" + (" (cálculo)" if eh_calc else " (por que é essa e não as outras)"), rot),
+              Spacer(1, 2), GradeCheia() if eh_calc else LinhasCheias()]
 
 def rodape(c, d):
     c.setFont("DV", 7.5); c.setFillGray(0.45)
