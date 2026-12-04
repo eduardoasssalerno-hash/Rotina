@@ -101,7 +101,7 @@ class LinhasCheias(Flowable):
 rot = ParagraphStyle("r", fontName="DV", fontSize=8.5, leading=11, textColor=colors.HexColor("#5B6475"))
 h1 = ParagraphStyle("h1", fontName="DVB", fontSize=17, leading=22, textColor=NAVY)
 tx = ParagraphStyle("tx", fontName="DV", fontSize=9.6, leading=13.5)
-story = [Paragraph(f"CFG · Simulado {num} (Rafael Toro) · versão para estudo", h1),
+story = [Paragraph(f"CFG · Simulado {num} (Rafael Toro)", h1),
          Paragraph("60 questões, uma por página · o resto da folha é para a resolução: quadriculado nas de cálculo, linhas nas de teoria. "
                    "Os QR codes levam aos vídeos de resolução do curso.", rot), Spacer(1, 0.25 * cm)]
 inst = Table([[Paragraph("<b>Modo aprendizado:</b> resolva cada questão escrevendo o raciocínio no espaço (conta ou "
@@ -113,7 +113,11 @@ inst.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#F3F
                           ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#E3E7EE")),
                           ("LEFTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 6),
                           ("BOTTOMPADDING", (0, 0), (-1, -1), 6)]))
-story += [inst, Paragraph("Início: ______ h ______    Término: ______ h ______", tx), Spacer(1, 0.2 * cm)]
+nb = "&nbsp;"
+campos = Paragraph(f"<b>Data:</b>{nb}___/___/_____{nb*3}<b>Início:</b>{nb}____h____{nb*3}"
+                   f"<b>Término:</b>{nb}____h____{nb*3}<b>Acertos:</b>{nb}______{nb}/{nb}{len(qs)}{nb}={nb}______{nb}%",
+                   ParagraphStyle("cp", parent=tx, spaceBefore=6))
+story += [inst, campos, Spacer(1, 0.2 * cm)]
 
 ncalc = 0
 for i, (p, y0, n, t) in enumerate(qs):
