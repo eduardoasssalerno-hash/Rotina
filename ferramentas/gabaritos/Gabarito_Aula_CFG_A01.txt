@@ -1,0 +1,11 @@
+Gabarito feito pelo Claude. NÃO publicar no site.
+ 1. C  O CMN fixa a meta de inflação; o BC (via Copom) usa a Selic para persegui-la.
+ 2. A  Meta da Selic = Copom, 8 reuniões por ano.
+ 3. B  Fazenda (preside), Planejamento e Orçamento e presidente do BC.
+ 4. C  Debêntures e cotas de fundos são valores mobiliários: CVM.
+ 5. C  Previdência aberta = Susep. Previc é a fechada.
+ 6. B  Sem depósito à vista; fazem underwriting e financiamento de médio e longo prazos.
+ 7. B  Compromissadas de 1 dia com títulos públicos no Selic. A “a” descreve a taxa DI.
+ 8. D  CDB é produto bancário: Banco Central.
+ 9. B  STR = liquidação bruta em tempo real.
+10. C  O FGC cobre o CDB até R$ 250 mil por CPF por instituição; debênture não tem cobertura.
