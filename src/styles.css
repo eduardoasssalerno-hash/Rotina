@@ -567,6 +567,7 @@ button.gs-bloco:hover { filter: brightness(0.97); outline: 2px solid var(--cor);
 .cfg-kpi strong { font-family: var(--titulo); font-size: 24px; font-weight: 600; line-height: 1.1; }
 .cfg-det { font-size: 12.5px; }
 @media (max-width: 899px) { .cfg-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .cfg-kpi strong { font-size: 19px; } .cfg-kpi { padding: 10px 12px; } }
 .cfg .barra { position: relative; overflow: visible; }
 .cfg .barra > div { overflow: hidden; }
 .cfg-meta { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tinta); border-radius: 1px; opacity: 0.55; }
@@ -602,6 +603,25 @@ button.gs-bloco:hover { filter: brightness(0.97); outline: 2px solid var(--cor);
 .cfg-prox li b { color: var(--acento); }
 .cfg-prox li.atrasada .suave { color: var(--laranja); font-weight: 700; }
 .cfg-baixo { align-items: start; }
+.pt.din-carteira, .din-ap i.carteira, .din-pilha i.carteira { background: var(--acento); }
+.pt.din-reserva, .din-ap i.reserva, .din-pilha i.reserva { background: #2E9E5B; }
+.din-ap { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
+.din-ap-col { display: grid; grid-template-rows: 18px 110px 50px 18px; justify-items: center; min-width: 0; }
+.din-ap-cima, .din-ap-baixo { width: 100%; max-width: 46px; display: flex; flex-direction: column; }
+.din-ap-cima { justify-content: flex-end; border-bottom: 2px solid var(--borda-forte); }
+.din-ap-cima i:first-child { border-radius: 6px 6px 0 0; }
+.din-ap-baixo i { opacity: 0.45; }
+.din-ap-baixo i:last-child { border-radius: 0 0 6px 6px; }
+.din-ap i, .din-pilha i { display: block; width: 100%; }
+.din-ap .barra-valor { align-self: end; white-space: nowrap; }
+.din-pilha { display: flex; flex-direction: column-reverse; overflow: hidden; }
+.din-pilha i { position: static !important; border-radius: 0 !important; }
+.din-pilha i:last-child { border-radius: 6px 6px 0 0 !important; }
+.din-evo { height: 178px; }
+.cfg .din-divisao { display: flex; overflow: hidden; }
+.din-divisao i { display: block; height: 100%; }
+.din-divisao i.carteira { background: var(--acento); }
+.din-divisao i.reserva { background: #2E9E5B; }
 .din-cats, .din-metas { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 24px; }
 .din-metas { grid-template-columns: 1fr; }
 .din-cat, .din-meta { display: grid; grid-template-columns: 1fr 44px; grid-template-areas: 'nome nome' 'barra pct'; gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linha); }
