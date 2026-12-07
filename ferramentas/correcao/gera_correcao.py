@@ -3,7 +3,7 @@
 Uso (a partir da raiz do repositório):
     python3 ferramentas/correcao/gera_correcao.py correcao.json
 
-O JSON (veja exemplo.json) tem a nota da atividade (1 a 10), a nota de português (1 a 10, à parte),
+O JSON (veja exemplo.json) tem a nota da atividade (1 a 10), a nota de português (opcional; desde 07/12/2026 não se usa mais),
 o que foi bem, o que reforçar, cada questão corrigida e os pontos de português.
 Regras da Ione: corrigir só as questões que ela fez; todas as questões feitas têm o mesmo peso e somam 10.
 Cada questão pode ter "tipo" ("teoria" ou "calculo") e "valor" (aproveitamento de 0 a 1): o PDF mostra
@@ -49,10 +49,13 @@ def main(caminho_json):
     s = []
     s.append(Paragraph(f"Correção: {esc(c['atividade'])}", atit))
     s.append(Paragraph(f"{esc(c.get('materia', ''))} · corrigida em {esc(c.get('data', ''))}", asub))
-    notas = Table([[Paragraph(f"<font size=26><b>{num(c['nota'])}</b></font><br/><font size=9>nota da atividade (1 a 10)</font>", center),
-                    Paragraph(f"<font size=26><b>{num(c['nota_portugues'])}</b></font><br/><font size=9>português (1 a 10)<br/>não entra na nota da atividade</font>", center)]],
-                  colWidths=[8.2 * cm, 8.2 * cm], rowHeights=[2.6 * cm])
-    notas.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#E4EDF4")), ("BACKGROUND", (1, 0), (1, 0), colors.HexColor("#F2F5F8")),
+    # desde 07/12/2026 o Eduardo não quer mais a correção de português: sem nota_portugues, o quadro fica só com a nota
+    tem_pt = c.get('nota_portugues') is not None
+    celulas = [Paragraph(f"<font size=26><b>{num(c['nota'])}</b></font><br/><font size=9>nota da atividade (1 a 10)</font>", center)]
+    if tem_pt:
+        celulas.append(Paragraph(f"<font size=26><b>{num(c['nota_portugues'])}</b></font><br/><font size=9>português (1 a 10)<br/>não entra na nota da atividade</font>", center))
+    notas = Table([celulas], colWidths=[8.2 * cm, 8.2 * cm] if tem_pt else [16.4 * cm], rowHeights=[2.6 * cm])
+    notas.setStyle(TableStyle([("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#E4EDF4")), ("BACKGROUND", (-1, 0), (-1, 0), colors.HexColor("#F2F5F8" if tem_pt else "#E4EDF4")),
                                ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("BOX", (0, 0), (-1, -1), 0.5, colors.HexColor("#C9D3DD")),
                                ("INNERGRID", (0, 0), (-1, -1), 0.5, colors.HexColor("#C9D3DD"))]))
     s.append(notas); s.append(Spacer(1, 10))
@@ -119,7 +122,7 @@ def main(caminho_json):
 
     q = lambda t: "'" + str(t).replace("'", "''") + "'"
     print(f"PDF: {pdf} ({len(paginas)} páginas)\n\n-- SQL para o Supabase (projeto faachjuysscpxxzmveeg):")
-    print(f"""update public.tarefas set feedback_nota = {float(c['nota'])}, feedback_nota_pt = {float(c['nota_portugues'])},
+    print(f"""update public.tarefas set feedback_nota = {float(c['nota'])}, feedback_nota_pt = {float(c['nota_portugues']) if tem_pt else 'null'},
   feedback_bem = {q(c['bem'])}, feedback_mal = {q(c['mal'])}, feedback_em = now(){f", minutos_real = {int(c['minutos_real'])}" if c.get('minutos_real') else ''}
 where id = {q(c['tarefa_id'])};
 delete from public.anexos where tarefa_id = {q(c['tarefa_id'])} and tipo = 'correcao';
