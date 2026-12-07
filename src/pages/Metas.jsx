@@ -6,6 +6,7 @@ import { Botao, Field, Icone, Modal, Segmentos, Vazio } from '../components/ui.j
 import { Cabecalho } from './Shell.jsx'
 import MetasCFG from '../components/MetasCFG.jsx'
 import MetasTreino from '../components/MetasTreino.jsx'
+import MetasDinheiro from '../components/MetasDinheiro.jsx'
 
 const num = (v) => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const mostra = (m, v) => (m.tipo === 'valor' ? reais(v) : `${num(v)}${m.unidade ? ` ${m.unidade}` : ''}`)
@@ -20,11 +21,11 @@ export default function Metas() {
 
   return (
     <div className="tela">
-      <Cabecalho titulo="Metas" sub={aba === 'cfg' ? 'Certificação CFG: conteúdo, ritmo e acerto por área' : aba === 'treino' ? 'Calistenia: os níveis de cada exercício, passo a passo' : 'Em contagem (livros, simulados…) ou em valor (R$)'}>
+      <Cabecalho titulo="Metas" sub={aba === 'cfg' ? 'Certificação CFG: conteúdo, ritmo e acerto por área' : aba === 'treino' ? 'Calistenia: os níveis de cada exercício, passo a passo' : aba === 'dinheiro' ? 'Dinheiro: quanto guardou, ritmo de gastos e reserva' : 'Em contagem (livros, simulados…) ou em valor (R$)'}>
         {aba === 'outras' && <button type="button" className="btn btn-primario" onClick={() => setEditando({})}><Icone nome="mais" tamanho={20} />Meta</button>}
       </Cabecalho>
-      <Segmentos label="Qual painel de metas" value={aba} onChange={setAba} options={[{ v: 'cfg', label: 'CFG' }, { v: 'treino', label: 'Calistenia' }, { v: 'outras', label: `Outras metas${abertas.length ? ` (${abertas.length})` : ''}` }]} />
-      {aba === 'cfg' ? <MetasCFG /> : aba === 'treino' ? <MetasTreino /> : (<>
+      <Segmentos label="Qual painel de metas" value={aba} onChange={setAba} options={[{ v: 'cfg', label: 'CFG' }, { v: 'treino', label: 'Calistenia' }, { v: 'dinheiro', label: 'Dinheiro' }, { v: 'outras', label: `Outras metas${abertas.length ? ` (${abertas.length})` : ''}` }]} />
+      {aba === 'cfg' ? <MetasCFG /> : aba === 'treino' ? <MetasTreino /> : aba === 'dinheiro' ? <MetasDinheiro /> : (<>
       {abertas.length === 0 && <div className="cartao"><Vazio>Nenhuma meta em andamento. Crie a primeira no botão Meta.</Vazio></div>}
       <div className="lista-metas">
         {abertas.map((m) => <CartaoMeta key={m.id} m={m} aoEditar={() => setEditando(m)} aoSomar={() => setSomando(m)} />)}

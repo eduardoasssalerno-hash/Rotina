@@ -602,6 +602,16 @@ button.gs-bloco:hover { filter: brightness(0.97); outline: 2px solid var(--cor);
 .cfg-prox li b { color: var(--acento); }
 .cfg-prox li.atrasada .suave { color: var(--laranja); font-weight: 700; }
 .cfg-baixo { align-items: start; }
+.din-cats, .din-metas { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 24px; }
+.din-metas { grid-template-columns: 1fr; }
+.din-cat, .din-meta { display: grid; grid-template-columns: 1fr 44px; grid-template-areas: 'nome nome' 'barra pct'; gap: 6px 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--linha); }
+.din-cat-nome { grid-area: nome; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.din-cat-nome i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.din-cat-nome strong { font-size: 14.5px; }
+.din-cat-nome .suave { margin-left: auto; font-size: 12.5px; }
+.din-cat .barra, .din-meta .barra { grid-area: barra; }
+.din-cat b, .din-meta b { grid-area: pct; text-align: right; font-size: 13.5px; }
+
 /* ---------- Metas · Calistenia (trilha de níveis) ---------- */
 .trn { display: flex; flex-direction: column; gap: 16px; }
 .trn-heroi {
