@@ -9,6 +9,7 @@ import Mae, { resumoMae } from '../components/dinheiro/Mae.jsx'
 import { dataCurta, deIso, hoje, isoDia, lerValor, MESES, pad, reais } from '../lib/util.js'
 import { Botao, Field, Icone, Modal, Segmentos, Vazio, useToast } from '../components/ui.jsx'
 import { Cabecalho } from './Shell.jsx'
+import { chaveCiclo, ciclo, diasSalario, dentro } from '../lib/ciclo.js'
 
 const chaveMes = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
 
@@ -47,16 +48,18 @@ function useSincronia() {
 export default function Dinheiro() {
   const { d } = useDados()
   const [aba, setAba] = useState('mes')
-  const [mes, setMes] = useState(() => new Date(hoje().getFullYear(), hoje().getMonth(), 1))
+  // mês financeiro: do 5º dia útil (salário) até a véspera do 5º dia útil seguinte
+  const [mes, setMes] = useState(() => { const [a, m] = chaveCiclo(hoje(), diasSalario(d)).split('-').map(Number); return new Date(a, m - 1, 1) })
   const [editando, setEditando] = useState(null) // lançamento, ou { tipo } para novo
   const [classificando, setClassificando] = useState(null)
   const { rodando, sincronizar } = useSincronia()
   const [oculto, setOculto] = useState(valoresOcultos)
   const alternarOlho = () => { ocultarValores(!oculto); setOculto(!oculto) }
   const k = chaveMes(mes)
+  const cic = ciclo(k, diasSalario(d))
   // rendimentos da conta remunerada ficam na aba Investimentos, não no mês
   const idRend = new Set(d.categorias.filter((c) => c.nome === 'Rendimentos').map((c) => c.id))
-  const doMes = d.lancamentos.filter((l) => l.dia.startsWith(k) && !idRend.has(l.categoria_id)).sort((a, b) => b.dia.localeCompare(a.dia) || String(b.criado_em).localeCompare(String(a.criado_em)))
+  const doMes = d.lancamentos.filter((l) => dentro(cic, l.dia) && !idRend.has(l.categoria_id)).sort((a, b) => b.dia.localeCompare(a.dia) || String(b.criado_em).localeCompare(String(a.criado_em)))
   // dinheiro da mãe fica fora; do pró-labore dela, só a parte que é sua entra nas suas entradas
   const contam = doMes.filter((l) => l.tipo !== 'transferencia' && !l.grupo)
   const parteMinha = doMes.filter((l) => l.grupo && l.tipo === 'entrada').reduce((s, l) => s + Number(l.parte_minha || 0), 0)
@@ -64,7 +67,8 @@ export default function Dinheiro() {
   const idReemb = new Set(d.categorias.filter((c) => c.nome === 'Reembolsos').map((c) => c.id))
   const reembolsos = contam.filter((l) => l.tipo === 'entrada' && idReemb.has(l.categoria_id)).reduce((s, l) => s + Number(l.valor), 0)
   const entradas = contam.filter((l) => l.tipo === 'entrada' && !idReemb.has(l.categoria_id)).reduce((s, l) => s + Number(l.valor), 0) + parteMinha
-  const maeMes = resumoMae(doMes, d.ajustes[0]?.ap_desde || null)[0]
+  // o AP continua por mês do calendário
+  const maeMes = resumoMae(d.lancamentos.filter((l) => l.dia.startsWith(k)), d.ajustes[0]?.ap_desde || null)[0]
   // saldo da conta do dia a dia (só o Nubank: é por onde passam os gastos, os Pix e o AP) e quanto disso ainda é do AP
   const contasCorrente = d.contas.filter((c) => c.tipo === 'corrente' && /nubank/i.test(c.banco || ''))
   const naConta = contasCorrente.reduce((t, c) => t + Number(c.saldo || 0), 0)
@@ -141,7 +145,7 @@ export default function Dinheiro() {
       )}
       <div className="navegar">
         <button type="button" className="btn-icone" onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() - 1, 1))} aria-label="Mês anterior"><Icone nome="voltar" /></button>
-        <strong>{titulo}</strong>
+        <strong className="titulo-ciclo">{titulo}<span className="suave">{dataCurta(deIso(cic.inicio))} a {dataCurta(deIso(cic.fim))}</span></strong>
         <button type="button" className="btn-icone" onClick={() => setMes(new Date(mes.getFullYear(), mes.getMonth() + 1, 1))} aria-label="Próximo mês"><Icone nome="avancar" /></button>
       </div>
 

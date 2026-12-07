@@ -554,6 +554,9 @@ button.gs-bloco:hover { filter: brightness(0.97); outline: 2px solid var(--cor);
 .meta-feita { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px solid var(--linha); color: var(--verde); }
 .meta-feita span:first-of-type { flex: 1; color: var(--tinta); font-weight: 600; }
 
+.titulo-ciclo { display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.titulo-ciclo .suave { font-size: 12.5px; }
+
 /* ---------- Metas · CFG ---------- */
 .cfg { display: flex; flex-direction: column; gap: 16px; }
 .cfg-topo { gap: 16px; }
@@ -604,6 +607,7 @@ button.gs-bloco:hover { filter: brightness(0.97); outline: 2px solid var(--cor);
 .cfg-prox li.atrasada .suave { color: var(--laranja); font-weight: 700; }
 .cfg-baixo { align-items: start; }
 .pt.din-carteira, .din-ap i.carteira, .din-pilha i.carteira { background: var(--acento); }
+.pt.din-troca, .din-ap i.troca { background: repeating-linear-gradient(135deg, var(--acento) 0 3px, color-mix(in srgb, var(--acento) 35%, var(--superficie)) 3px 7px); }
 .pt.din-reserva, .din-ap i.reserva, .din-pilha i.reserva { background: #2E9E5B; }
 .din-ap { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; margin: 6px 0 4px; }
 .din-ap-col { display: grid; grid-template-rows: 18px 110px 50px 18px; justify-items: center; min-width: 0; }
