@@ -4,6 +4,7 @@ import { infoArea } from '../lib/agenda.js'
 import { dataCurta, deIso, difDias, hoje, lerValor, reais } from '../lib/util.js'
 import { Botao, Field, Icone, Modal, Segmentos, Vazio } from '../components/ui.jsx'
 import { Cabecalho } from './Shell.jsx'
+import MetasCFG from '../components/MetasCFG.jsx'
 
 const num = (v) => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const mostra = (m, v) => (m.tipo === 'valor' ? reais(v) : `${num(v)}${m.unidade ? ` ${m.unidade}` : ''}`)
@@ -12,14 +13,17 @@ export default function Metas() {
   const { d } = useDados()
   const [editando, setEditando] = useState(null)
   const [somando, setSomando] = useState(null)
+  const [aba, setAba] = useState('cfg')
   const abertas = d.metas.filter((m) => !m.concluida).sort((a, b) => (a.prazo || '9999').localeCompare(b.prazo || '9999') || a.ordem - b.ordem)
   const feitas = d.metas.filter((m) => m.concluida)
 
   return (
     <div className="tela">
-      <Cabecalho titulo="Metas" sub="Em contagem (livros, simulados…) ou em valor (R$)">
-        <button type="button" className="btn btn-primario" onClick={() => setEditando({})}><Icone nome="mais" tamanho={20} />Meta</button>
+      <Cabecalho titulo="Metas" sub={aba === 'cfg' ? 'Certificação CFG: conteúdo, ritmo e acerto por área' : 'Em contagem (livros, simulados…) ou em valor (R$)'}>
+        {aba === 'outras' && <button type="button" className="btn btn-primario" onClick={() => setEditando({})}><Icone nome="mais" tamanho={20} />Meta</button>}
       </Cabecalho>
+      <Segmentos label="Qual painel de metas" value={aba} onChange={setAba} options={[{ v: 'cfg', label: 'CFG' }, { v: 'outras', label: `Outras metas${abertas.length ? ` (${abertas.length})` : ''}` }]} />
+      {aba === 'cfg' ? <MetasCFG /> : (<>
       {abertas.length === 0 && <div className="cartao"><Vazio>Nenhuma meta em andamento. Crie a primeira no botão Meta.</Vazio></div>}
       <div className="lista-metas">
         {abertas.map((m) => <CartaoMeta key={m.id} m={m} aoEditar={() => setEditando(m)} aoSomar={() => setSomando(m)} />)}
@@ -33,6 +37,7 @@ export default function Metas() {
           ))}
         </section>
       )}
+      </>)}
       {editando && <EditorMeta meta={editando.id ? editando : null} aoFechar={() => setEditando(null)} />}
       {somando && <Somar meta={somando} aoFechar={() => setSomando(null)} />}
     </div>
