@@ -4,21 +4,21 @@
  "atividade": "CFG Aula A01 - Sistema Financeiro Nacional",
  "materia": "Certificação CFG (ANBIMA)",
  "data": "07/12/2026",
- "nota": 9,
+ "nota": 10,
  "nota_portugues": 8,
  "minutos_real": 30,
- "bem": "Acertou 9 das 10 questões de verdade em 30 minutos. Separou bem quem normatiza (CMN, CNSP, CNPC), quem supervisiona (BC, CVM, Susep, Previc) e quem opera, e não caiu nas pegadinhas de Copom × CMN na Selic, Susep × Previc e Selic × DI.",
- "mal": "A questão 1 (quem fixa a meta de inflação) foi no chute: é o CMN. Nas anotações faltaram três detalhes que caem: o BC é quem emite a moeda, a Susep também cuida da previdência aberta e da capitalização, e o limite do FGC (R$ 250 mil por CPF por instituição, R$ 1 milhão a cada 4 anos).",
+ "bem": "Acertou as 10 questões em 30 minutos. Separou bem quem normatiza (CMN, CNSP, CNPC), quem supervisiona (BC, CVM, Susep, Previc) e quem opera, e não caiu nas pegadinhas de Copom × CMN, Susep × Previc e Selic × DI.",
+ "mal": "Nas anotações faltaram três detalhes que caem: o BC é quem emite a moeda, a Susep também cuida da previdência aberta e da capitalização, e o limite do FGC (R$ 250 mil por CPF por instituição, R$ 1 milhão a cada 4 anos).",
  "questoes": [
   {
    "numero": "1",
-   "status": "errado",
+   "status": "certo",
    "tipo": "teoria",
-   "valor": 0,
-   "pontos": "0 de 1 (chute)",
+   "valor": 1,
+   "pontos": "1 de 1",
    "enunciado": "Órgão que fixa a meta de inflação",
    "sua_resposta": "C) CMN",
-   "comentario": "A letra C é a certa, mas você mesmo disse que foi chute, então não conta como acerto. Guarde: o CMN fixa a META de inflação; o BC, pelo Copom, usa a Selic para chegar nela. O Copom fixa só a meta da Selic."
+   "comentario": "Certo. Guarde: o CMN fixa a META de inflação; o BC, pelo Copom, usa a Selic para chegar nela."
   },
   {
    "numero": "2",
@@ -125,8 +125,7 @@
  ],
  "proximos_passos": [
   "Completar as anotações: BC emite a moeda e recebe os depósitos compulsórios; Susep = seguros, previdência aberta (PGBL e VGBL) e capitalização; FGC = R$ 250 mil por CPF por instituição, teto de R$ 1 milhão a cada 4 anos.",
-  "Refazer a questão 1 sem olhar: quem fixa a meta de inflação (CMN) e quem fixa a meta da Selic (Copom).",
   "Seguir para a Aula A02 (taxas e índices: Selic, DI, TR, IPCA, IGP-M)."
  ],
- "nota_tempo": "Feita em 30 minutos (aula + 10 questões), bem abaixo dos 75 minutos previstos para uma aula. Todas as questões são de teoria. A questão 1 foi no chute (você confirmou): a letra estava certa, mas não conta."
+ "nota_tempo": "Feita em 30 minutos (aula + 10 questões), bem abaixo dos 75 minutos previstos para uma aula. Todas as questões são de teoria."
 }
