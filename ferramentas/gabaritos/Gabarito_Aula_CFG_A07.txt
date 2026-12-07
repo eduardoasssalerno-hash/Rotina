@@ -1,0 +1,9 @@
+Gabarito feito pelo Claude. NÃO publicar no site.
+ 1. B  Probabilidade α.
+ 2. D  0,03 < 0,05.
+ 3. B  20/10.
+ 4. A  50 ± 1,96 × 2.
+ 5. C  Poder de explicação.
+ 6. B  β = efeito de X em Y.
+ 7. D  Estratificada.
+ 8. A  Erro padrão cai.

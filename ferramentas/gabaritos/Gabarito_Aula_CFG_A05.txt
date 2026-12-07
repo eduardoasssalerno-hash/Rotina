@@ -1,0 +1,9 @@
+Gabarito feito pelo Claude. NÃO publicar no site.
+ 1. A  500/0,01.
+ 2. D  1.000/(0,08 − 0,03).
+ 3. B  Soma dos VPs.
+ 4. D  2.486,85 × 1,1.
+ 5. B  Price.
+ 6. A  100 × (1,01¹² − 1)/0,01.
+ 7. C  Taxa no denominador.
+ 8. B  D₁ = 2,10 → 2,10/0,10.

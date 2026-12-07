@@ -1,0 +1,9 @@
+Gabarito feito pelo Claude. NÃO publicar no site.
+ 1. D  √0,75 − 1.
+ 2. B  ±2σ.
+ 3. D  0,006/(0,1 × 0,2).
+ 4. B  √0,016.
+ 5. A  Cauda à direita.
+ 6. C  CV A = 0,5; CV B = 0,4.
+ 7. B  Lognormal.
+ 8. D  Curtose alta.

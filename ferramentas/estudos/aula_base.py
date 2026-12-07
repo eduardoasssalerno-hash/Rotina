@@ -118,3 +118,56 @@ def montar(saida, titulo_rodape, titulo_pdf):
     SimpleDocTemplate(saida, pagesize=A4, leftMargin=1.8 * cm, rightMargin=1.8 * cm, topMargin=1.5 * cm,
                       bottomMargin=1.6 * cm, title=titulo_pdf).build(story, onFirstPage=rodape, onLaterPages=rodape)
     print(saida)
+
+
+def gerar(sp):
+    """Monta uma aula a partir de um dicionário:
+    cod, titulo, meta (linha cinza), cards [(rot, valor, nota)], ideia, secoes [(titulo, conteúdo)],
+    barras [(rot, freq, valor0a10)], pegadinhas [(errado, certo)], conta [(passo, texto)] opcional,
+    questoes [(enunciado, [a,b,c,d], letra, comentário)], cartao [linhas], proxima.
+    conteúdo de seção: ("tabela", linhas, larguras_em_fração) | ("texto", [parágrafos]) | ("flow", Flowable) | ("caixa", texto)."""
+    del story[:]
+    P(f"Aula {sp['cod']} · {sp['titulo']}", h1)
+    P(sp["meta"], sm); ESP(0.3)
+    story.append(Cards(sp["cards"])); ESP(0.3)
+    story.append(caixa("<b>A ideia em uma frase:</b> " + sp["ideia"]))
+    n = 1
+    for tit, cont in sp["secoes"]:
+        H(f"{n}. {tit}"); n += 1
+        tipo = cont[0]
+        if tipo == "tabela":
+            story.append(tabela(cont[1], [W * f for f in cont[2]]))
+        elif tipo == "texto":
+            for t in cont[1]:
+                (B(t[2:]) if t.startswith("• ") else P(t))
+        elif tipo == "flow":
+            story.append(cont[1])
+        elif tipo == "caixa":
+            story.append(caixa(cont[1]))
+    if sp.get("conta"):
+        H(f"{n}. Conta guiada"); n += 1
+        rows = [["Passo", "Como fazer"]] + [[a, b] for a, b in sp["conta"]]
+        story.append(tabela(rows, [W * 0.22, W * 0.78]))
+        P("Na prova só há a calculadora da tela (sem papel): treine estas contas digitando direto, sem rascunho.", sm)
+    H(f"{n}. Como cai na prova"); n += 1
+    cores = [VERDE, VERDE, AZUL, AZUL, CINZA, CINZA]
+    story.append(Barras([(r, f, v, cores[min(i, 5)]) for i, (r, f, v) in enumerate(sp["barras"])], 10))
+    ESP(0.25); H3("Pegadinhas"); pegadinhas(sp["pegadinhas"])
+    story.append(PageBreak())
+    H(f"{n}. Questões estilo ANBIMA"); n += 1
+    P("Faça sem olhar a aula. Me mande as letras (ex.: 1B 2C 3A…) e marque com ? as que chutou: eu corrijo e explico cada erro.", sm)
+    # equilibra as letras certas (troca a certa de lugar com a do padrão), para a resposta não ficar sempre na mesma letra
+    alvo = "CADBDBACBDAC"
+    k0 = int(sp["cod"][1:]) % 4
+    qs = []
+    for i, (en, alts, r, com) in enumerate(sp["questoes"]):
+        alts = list(alts); t = alvo[(i + k0) % len(alvo)]
+        a_, b_ = "ABCD".index(r), "ABCD".index(t); alts[a_], alts[b_] = alts[b_], alts[a_]
+        qs.append((en, alts, t, com))
+    questoes(qs, f"ferramentas/gabaritos/Gabarito_Aula_CFG_{sp['cod']}.txt")
+    ESP(0.3); H(f"{n}. Cartão de revisão (para os flashcards)")
+    story.append(caixa("<br/>".join("• " + l for l in sp["cartao"]), cor=VERDE, fundo=colors.HexColor("#EAF6EE")))
+    if sp.get("proxima"): ESP(0.2); P("Próxima aula: " + sp["proxima"], sm)
+    nome = sp["arquivo"]
+    montar(f"public/arquivos/{nome}.pdf", f"Aula {sp['cod']} · CFG · {sp['titulo']}", f"Aula {sp['cod']} da CFG: {sp['titulo']}")
+    return nome
