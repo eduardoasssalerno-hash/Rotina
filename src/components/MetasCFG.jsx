@@ -31,7 +31,7 @@ export default function MetasCFG() {
           <div className="cfg-contagem"><strong>{Math.max(0, dias)}</strong><span>{dias === 1 ? 'dia' : 'dias'}</span></div>
         </div>
         <div className="cfg-kpis">
-          <Kpi rotulo="Conteúdo" valor={`${pct(r.feitas, TOTAL_AULAS)}%`} detalhe={`${r.feitas} de ${TOTAL_AULAS} aulas`} p={pct(r.feitas, TOTAL_AULAS)} />
+          <Kpi rotulo="Conteúdo" valor={`${pct(r.feitas, TOTAL_AULAS)}%`} detalhe={`${r.feitas} de ${TOTAL_AULAS} aulas${r.mediaAulas != null ? ` · ${Math.round(r.mediaAulas * 10)}% nas questões das aulas` : ''}`} p={pct(r.feitas, TOTAL_AULAS)} />
           <Kpi rotulo="Ritmo" valor={r.atraso > 0 ? `${r.atraso} ${r.atraso === 1 ? 'aula' : 'aulas'} atrás` : 'Em dia'}
             detalhe={`${r.planejadas} previstas até hoje`} p={pct(r.feitas, Math.max(1, r.planejadas))} t={r.atraso > 2 ? 'laranja' : r.atraso > 0 ? 'amarelo' : 'verde'} />
           <Kpi rotulo="Horas" valor={`${r.horas.toLocaleString('pt-BR', { maximumFractionDigits: 1 })} h`} detalhe={`de ${HORAS_PLANO} h do plano`} p={pct(r.horas, HORAS_PLANO)} />
@@ -40,7 +40,7 @@ export default function MetasCFG() {
       </section>
 
       <section className="cartao">
-        <div className="cab-cartao"><h2>Por área da prova</h2><span className="suave">ordem de peso · acerto do último simulado</span></div>
+        <div className="cab-cartao"><h2>Por área da prova</h2><span className="suave">ordem de peso · acerto nas questões das aulas e no último simulado</span></div>
         <div className="cfg-legenda" aria-hidden="true">
           <span><i className="pt verde" />na meta (70%+)</span><span><i className="pt amarelo" />perto (50–69%)</span><span><i className="pt laranja" />abaixo de 50%</span><span><i className="pt cinza" />sem dado</span>
         </div>
@@ -49,11 +49,17 @@ export default function MetasCFG() {
             <div key={m.n} className="cfg-mod">
               <div className="cfg-mod-nome">
                 <span className="cfg-num">{m.n}</span>
-                <div><strong>{m.nome}</strong><span className="suave">peso {m.peso}% · {m.feitas}/{m.aulas.length} {m.aulas.length === 1 ? 'aula' : 'aulas'}{m.nota != null ? ` · nota nas aulas ${m.nota.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}` : ''}</span></div>
+                <div><strong>{m.nome}</strong><span className="suave">peso {m.peso}% · {m.feitas}/{m.aulas.length} {m.aulas.length === 1 ? 'aula' : 'aulas'}</span></div>
               </div>
               <div className="cfg-mod-barras">
                 <div className="cfg-linha"><span>Conteúdo</span><div className="barra"><div style={{ width: `${pct(m.feitas, m.aulas.length)}%` }} /></div><b>{pct(m.feitas, m.aulas.length)}%</b></div>
-                <div className="cfg-linha"><span>Acerto</span>
+                <div className="cfg-linha"><span>Aulas</span>
+                  <div className={`barra cfg-acerto ${tom(m.nota == null ? null : m.nota * 10)}`} role="img" aria-label={m.nota == null ? 'Sem questões de aula corrigidas' : `${Math.round(m.nota * 10)}% nas questões das aulas`}>
+                    <div style={{ width: `${m.nota == null ? 0 : m.nota * 10}%` }} /><i className="cfg-meta" style={{ left: `${META_PCT}%` }} />
+                  </div>
+                  <b className={`txt-${tom(m.nota == null ? null : m.nota * 10)}`}>{m.nota == null ? '—' : `${Math.round(m.nota * 10)}%`}</b>
+                </div>
+                <div className="cfg-linha"><span>Simulado</span>
                   <div className={`barra cfg-acerto ${tom(m.acerto)}`} role="img" aria-label={m.acerto == null ? 'Sem simulado' : `${m.acerto}% de acerto, meta 70%`}>
                     <div style={{ width: `${m.acerto ?? 0}%` }} /><i className="cfg-meta" style={{ left: `${META_PCT}%` }} />
                   </div>
@@ -139,7 +145,9 @@ function calcular(d) {
     ...SIMULADOS_PLANO.filter((p) => !SIMULADOS_CFG.some((s) => s.nome.includes(p.nome))).map((p) => ({ ...p, feito: false, curto: p.nome.replace('Toro ', 'T') })),
   ].sort((a, b) => a.data.localeCompare(b.data))
   const prioridade = modulos.filter((m) => tom(m.acerto) === 'laranja').sort((a, b) => b.peso - a.peso || a.acerto - b.acerto).slice(0, 4)
+  const ns = Object.values(notas)
   return {
+    mediaAulas: ns.length ? ns.reduce((a, b) => a + b, 0) / ns.length : null,
     feitas: feitas.size, planejadas: planejadasAte.length, atraso: planejadasAte.filter((c) => !feitas.has(c)).length,
     horas: min / 60, proj, modulos, sims, ultimo: ultimoSim, proximas, prioridade,
   }
