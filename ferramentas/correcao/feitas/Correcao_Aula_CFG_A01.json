@@ -1,0 +1,132 @@
+{
+ "tarefa_id": "00000000-0000-0000-0000-000000000000",
+ "arquivo": "Correcao_Aula_CFG_A01",
+ "atividade": "CFG Aula A01 - Sistema Financeiro Nacional",
+ "materia": "Certificação CFG (ANBIMA)",
+ "data": "07/12/2026",
+ "nota": 10,
+ "nota_portugues": 8,
+ "minutos_real": 30,
+ "bem": "Acertou as 10 questões em 30 minutos. Separou bem quem normatiza (CMN, CNSP, CNPC), quem supervisiona (BC, CVM, Susep, Previc) e quem opera, e não caiu nas pegadinhas de Copom × CMN, Susep × Previc e Selic × DI.",
+ "mal": "Só a questão 1 foi no chute (você circulou). Nas anotações faltaram três detalhes que caem: o BC é quem emite a moeda, a Susep também cuida da previdência aberta e da capitalização, e o limite do FGC (R$ 250 mil por CPF por instituição, R$ 1 milhão a cada 4 anos).",
+ "questoes": [
+  {
+   "numero": "1",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Órgão que fixa a meta de inflação",
+   "sua_resposta": "C) CMN",
+   "comentario": "Certo, mas você circulou (estava em dúvida). Guarde: CMN fixa a META de inflação; o BC, pelo Copom, usa a Selic para chegar nela."
+  },
+  {
+   "numero": "2",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Quem define a meta da Selic",
+   "sua_resposta": "A) Copom, 8 reuniões por ano",
+   "comentario": "Certo. Copom = 8 reuniões por ano (a cada ~45 dias)."
+  },
+  {
+   "numero": "3",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Membros do CMN",
+   "sua_resposta": "B) Fazenda, Planejamento e Orçamento e presidente do BC",
+   "comentario": "Certo. Detalhe que cai: quem preside é o ministro da Fazenda."
+  },
+  {
+   "numero": "4",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Debêntures e fundos: quem regula",
+   "sua_resposta": "C) CVM",
+   "comentario": "Certo. Debênture e cota de fundo são valores mobiliários."
+  },
+  {
+   "numero": "5",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Quem fiscaliza PGBL e VGBL",
+   "sua_resposta": "C) Susep",
+   "comentario": "Certo. Previdência aberta = Susep; fechada (fundo de pensão) = Previc."
+  },
+  {
+   "numero": "6",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Bancos de investimento",
+   "sua_resposta": "B) Não captam depósito à vista; fazem distribuição de ações e debêntures",
+   "comentario": "Certo."
+  },
+  {
+   "numero": "7",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Taxa Selic over",
+   "sua_resposta": "B) Compromissadas de 1 dia com títulos públicos no Selic",
+   "comentario": "Certo. A alternativa A é a definição da taxa DI (entre bancos, na B3)."
+  },
+  {
+   "numero": "8",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "O que NÃO é da CVM",
+   "sua_resposta": "D) CDB",
+   "comentario": "Certo. CDB é produto bancário: Banco Central."
+  },
+  {
+   "numero": "9",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "STR",
+   "sua_resposta": "B) Liquidação bruta em tempo real (LBTR)",
+   "comentario": "Certo."
+  },
+  {
+   "numero": "10",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "FGC: R$ 300 mil em CDB + R$ 100 mil em debêntures",
+   "sua_resposta": "C) R$ 250 mil",
+   "comentario": "Certo. Limite de R$ 250 mil por CPF por instituição; debênture não tem FGC."
+  }
+ ],
+ "portugues": [
+  {
+   "trecho": "Orgaõ Normativo",
+   "correcao": "Órgão normativo",
+   "explicacao": "Acento agudo no Ó e o til fica no ã: Ó-r-g-ã-o. Normativo com minúscula (não é nome próprio)."
+  },
+  {
+   "trecho": "Previdência fechada (fechado para a empresa)",
+   "correcao": "Previdência fechada (só para os empregados de uma empresa ou os associados de uma entidade)",
+   "explicacao": "Concordância (previdência é feminina: fechada) e mais clareza: quem pode entrar é que é restrito."
+  }
+ ],
+ "proximos_passos": [
+  "Completar as anotações: BC emite a moeda e recebe os depósitos compulsórios; Susep = seguros, previdência aberta (PGBL e VGBL) e capitalização; FGC = R$ 250 mil por CPF por instituição, teto de R$ 1 milhão a cada 4 anos.",
+  "Revisar a questão 1 (a que você circulou): CMN fixa a meta de inflação; Copom fixa a meta da Selic.",
+  "Seguir para a Aula A02 (taxas e índices: Selic, DI, TR, IPCA, IGP-M)."
+ ],
+ "nota_tempo": "Feita em 30 minutos (aula + 10 questões), bem abaixo dos 75 minutos previstos para uma aula. Todas as questões são de teoria. A questão 1 foi marcada com círculo: conta como acerto no chute."
+}
