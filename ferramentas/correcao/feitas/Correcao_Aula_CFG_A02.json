@@ -1,0 +1,110 @@
+{
+ "tarefa_id": "0e29a3a5-8dbc-47a1-9d27-7122e4a3c6a4",
+ "arquivo": "Correcao_Aula_CFG_A02",
+ "atividade": "CFG Aula A02 - Taxas de juros e índices de inflação",
+ "materia": "Certificação CFG (ANBIMA)",
+ "data": "07/12/2026",
+ "nota": 10,
+ "minutos_real": 30,
+ "bem": "Acertou as 9 questões que respondeu, em cerca de 30 minutos. Os índices estão muito bem anotados: quem calcula (IBGE × FGV), faixas de renda, pesos do IGP-M (60/30/10) e período de coleta (21 a 20 no IGP-M, 1 a 30 no IGP-DI). Também acertou os instrumentos de política contracionista.",
+ "mal": "Deixou em branco a questão 4, a regra da poupança, que não está nas anotações: com Selic acima de 8,5% ao ano, rende 0,5% ao mês + TR; com Selic de 8,5% ou menos, rende 70% da Selic + TR. E a fórmula do juro real ficou trocada: o certo é (1 + nominal) = (1 + real) × (1 + inflação).",
+ "questoes": [
+  {
+   "numero": "1",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Índice oficial do regime de metas",
+   "sua_resposta": "D) IPCA",
+   "comentario": "Certo. IPCA, do IBGE (famílias de 1 a 40 salários mínimos)."
+  },
+  {
+   "numero": "2",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Composição do IGP-M",
+   "sua_resposta": "B) IPA 60%, IPC 30% e INCC 10%",
+   "comentario": "Certo. Igual às suas anotações."
+  },
+  {
+   "numero": "3",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Índice do IBGE de 1 a 5 salários mínimos",
+   "sua_resposta": "D) INPC",
+   "comentario": "Certo. Usado em reajustes salariais."
+  },
+  {
+   "numero": "5",
+   "status": "certo",
+   "tipo": "calculo",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Juro real com 12% nominal e 5% de inflação",
+   "sua_resposta": "A) 6,67%",
+   "comentario": "Certo: 1,12 ÷ 1,05 − 1 = 6,67%. Atenção à fórmula nas suas anotações (veja os próximos passos): a conta que você fez aqui está certa, mas a escrita ficou trocada."
+  },
+  {
+   "numero": "6",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Política monetária contracionista",
+   "sua_resposta": "C) BC vender títulos no mercado aberto",
+   "comentario": "Certo. Vender títulos tira dinheiro de circulação."
+  },
+  {
+   "numero": "7",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Composição da TLP",
+   "sua_resposta": "B) IPCA + juro real da NTN-B de 5 anos",
+   "comentario": "Certo. Substituiu a TJLP em 2018 nos financiamentos do BNDES."
+  },
+  {
+   "numero": "8",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Taxa média das operações de 1 dia entre bancos",
+   "sua_resposta": "D) Taxa DI",
+   "comentario": "Certo. Apurada pela B3; referência dos CDBs pós-fixados."
+  },
+  {
+   "numero": "9",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Quando o BC descumpre a meta contínua",
+   "sua_resposta": "A) 6 meses seguidos fora do intervalo",
+   "comentario": "Certo."
+  },
+  {
+   "numero": "10",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "O que a TR corrige",
+   "sua_resposta": "C) Poupança e FGTS",
+   "comentario": "Certo."
+  }
+ ],
+ "proximos_passos": [
+  "Fazer a questão 4 agora: com a Selic em 6% ao ano, a poupança rende 70% × 6% = 4,2% ao ano + TR (letra B). Anote a regra: Selic > 8,5% → 0,5% a.m. + TR; Selic ≤ 8,5% → 70% da Selic + TR.",
+  "Corrigir a fórmula nas anotações: (1 + nominal) = (1 + real) × (1 + inflação), ou seja, juro real = (1 + nominal) ÷ (1 + inflação) − 1. Não é só subtrair (12% − 5% = 7% é a pegadinha).",
+  "Completar a meta: 3% com tolerância de 1,5 ponto para cima ou para baixo (1,5% a 4,5%); quem fixa é o CMN.",
+  "Seguir para as aulas A03 (câmbio e política fiscal) e A04 (juros), de amanhã."
+ ],
+ "nota_tempo": "Feita em cerca de 30 minutos (aula + questões), abaixo dos 75 minutos previstos. A questão 4 ficou em branco e, pela regra das listas, não entra na nota: são 9 de 9 nas que você fez (9 de 10 contando a em branco). Questão 5 é de cálculo; as outras, de teoria."
+}
