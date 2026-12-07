@@ -53,7 +53,7 @@ export default function MetasDinheiro() {
   const maxAno = Math.max(1, ...r.anual.meses.map((m) => Math.max(m.receitas, m.despesas)))
   const ap = r.aportes.find((m) => m.k === selAp)
   const evo = r.evolucao.find((m) => m.k === selEvo)
-  const mesAno = r.anual.meses.find((m) => m.k === selAno)
+  const mesAno = selAno === 'ano' ? r.anual : r.anual.meses.find((m) => m.k === selAno)
   const alterna = (set, atual, k) => set(atual === k ? null : k)
 
   return (
@@ -140,7 +140,12 @@ export default function MetasDinheiro() {
           <div><span className="suave">Despesas no ano</span><strong>{reais(r.anual.despesas)}</strong></div>
           <div><span className="suave">Sobrou</span><strong className={r.anual.receitas - r.anual.despesas < 0 ? 'valor-negativo' : 'valor-entrada'}>{reais(r.anual.receitas - r.anual.despesas)}</strong>
             <span className="suave mini">{r.anual.receitas > 0 ? `${pctDe(r.anual.receitas - r.anual.despesas, r.anual.receitas)}% das receitas` : ''}{r.anual.comDados ? ` · ${r.anual.comDados} ${r.anual.comDados === 1 ? 'mês' : 'meses'} com dados` : ''}</span></div>
+          <div><span className="suave">Investido</span><strong>{r.anual.inv ? reais(r.anual.inv.carteira + r.anual.inv.reserva) : '—'}</strong>
+            <span className="suave mini">{r.anual.inv ? `dinheiro novo desde ${nomeDe(r.anual.inv.desde)}` : 'sem dados neste ano'}</span></div>
         </div>
+        <button type="button" className={`din-ano-btn ${selAno === 'ano' ? 'sel' : ''}`} aria-pressed={selAno === 'ano'} onClick={() => alterna(setSelAno, selAno, 'ano')}>
+          {selAno === 'ano' ? 'Fechar o resumo do ano' : `Ver ${ano} inteiro como se fosse um mês`}
+        </button>
         <div className="cfg-legenda" aria-hidden="true"><span><i className="pt din-receita" />receitas</span><span><i className="pt din-despesa" />despesas</span></div>
         <div className="din-anual">
           {r.anual.meses.map((m) => (m.n === 0 ? (
@@ -157,7 +162,7 @@ export default function MetasDinheiro() {
           )))}
         </div>
         {mesAno ? <DetalheMes m={mesAno} aoFechar={() => setSelAno(null)} /> : (
-          <p className="suave">O número embaixo de cada mês é o que sobrou (receitas − despesas). Toque num mês para ver as categorias. Sem o AP e sem transferências; reembolsos descontam das despesas. * mês em andamento.</p>
+          <p className="suave">O número embaixo de cada mês é o que sobrou (receitas − despesas). Toque num mês para ver as categorias e quanto foi investido. Sem o AP e sem transferências; reembolsos descontam das despesas. * mês em andamento.</p>
         )}
       </section>
     </div>
@@ -218,8 +223,19 @@ function DetalheEvolucao({ m, r, aoFechar }) {
 function DetalheMes({ m, aoFechar }) {
   const sobra = m.receitas - m.despesas
   const maxCat = Math.max(1, ...m.despesasCat.map((c) => c.v))
+  const ehAno = m.k === 'ano'
+  const inv = m.inv && !m.inv.vazio ? m.inv : null
+  const investido = inv ? inv.carteira + inv.reserva : 0
   return (
-    <Caixa titulo={`${Mes(m.k)} · ${periodo(m.ciclo)}`} aoFechar={aoFechar}>
+    <Caixa titulo={ehAno ? `${m.ano} inteiro · ${m.comDados} ${m.comDados === 1 ? 'mês' : 'meses'} com dados` : `${Mes(m.k)} · ${periodo(m.ciclo)}`} aoFechar={aoFechar}>
+      {ehAno && m.comDados > 0 && (
+        <div className="din-media">
+          <span>Por mês, em média:</span>
+          <span>receitas <b className="valor-entrada">{reais(m.receitas / m.comDados)}</b></span>
+          <span>despesas <b>{reais(m.despesas / m.comDados)}</b></span>
+          <span>sobrou <b>{reais(sobra / m.comDados)}</b></span>
+        </div>
+      )}
       <Linha rotulo="Receitas" valor={reais(m.receitas)} cls="valor-entrada" />
       {m.receitasCat.map((c) => <Linha key={c.nome} rotulo={<span className="din-recuo">{c.nome}</span>} valor={reais(c.v)} />)}
       <Linha rotulo="Despesas" valor={reais(m.despesas)} sub={m.reembolsos ? `já descontados ${reais(m.reembolsos)} de reembolsos` : null} />
@@ -234,6 +250,17 @@ function DetalheMes({ m, aoFechar }) {
         ))}
       </div>
       <Linha rotulo="Sobrou" valor={reais(sobra)} cls={sobra < 0 ? 'valor-negativo' : 'valor-entrada'} sub={m.receitas > 0 ? `${pctDe(sobra, m.receitas)}% das receitas` : null} />
+      {inv ? (
+        <>
+          <Linha rotulo="Investido (dinheiro novo)" valor={reais(investido)} cls={investido < 0 ? 'txt-laranja' : ''}
+            sub={ehAno && inv.desde ? `desde ${nomeDe(inv.desde)}` : m.receitas > 0 ? `${pctDe(investido, m.receitas)}% das receitas` : null} />
+          <Linha rotulo={<span className="din-recuo">Carteira (Tesouro e ações)</span>} valor={reais(inv.carteira)} />
+          <Linha rotulo={<span className="din-recuo">Caixinha</span>} valor={reais(inv.reserva)} />
+          {inv.realoc > 0 && <Linha rotulo={<span className="din-recuo">Da caixinha para a carteira (troca)</span>} valor={reais(inv.realoc)} sub="não soma" />}
+          {inv.apAplicado > 0 && <Linha rotulo={<span className="din-recuo">Dinheiro do AP (fora)</span>} valor={reais(inv.apAplicado)} />}
+          {!ehAno && <Linha rotulo="Ficou na conta" valor={reais(sobra - investido)} cls={sobra - investido < 0 ? 'txt-laranja' : ''} sub="sobrou − investido" />}
+        </>
+      ) : <p className="suave">Investimentos: {ehAno ? 'sem dados neste ano' : `contam a partir de ${nomeDe(APORTES_DESDE)}`}.</p>}
     </Caixa>
   )
 }
@@ -328,11 +355,12 @@ function calcular(d, ano) {
     x.itens.push({ dia: i.aplicado_em, nome: i.apelido || i.nome, v: Number(i.aplicado || 0), classe })
   }
   // dinheiro que saiu da caixinha e foi para Tesouro/ações no mesmo mês: é troca, não resgate
-  const aportes = ks.map((k) => {
+  const aporteDe = (k) => {
     const x = porMes[k] || { carteira: 0, reserva: 0, apAplicado: 0, itens: [] }
     const realoc = Math.min(Math.max(0, -x.reserva), Math.max(0, x.carteira))
     return { k, ciclo: cic(k), vazio: k < APORTES_DESDE, carteiraBruto: x.carteira, reservaBruto: x.reserva, realoc, carteira: x.carteira - realoc, reserva: x.reserva + realoc, apAplicado: x.apAplicado, itens: x.itens }
-  })
+  }
+  const aportes = ks.map(aporteDe)
   const liq = (m) => m.carteira + m.reserva
   const aporteMes = liq(aportes[5])
   const kAnterior = ks[4]
@@ -382,12 +410,25 @@ function calcular(d, ano) {
       receitasCat: receitasCat.sort((a, b) => b.v - a.v), despesasCat: porCat(gastosL),
     }
   }
-  const mesesAno = Array.from({ length: 12 }, (_, i) => `${ano}-${pad(i + 1)}`).map((k) => (k > kAtual ? { k, n: 0, receitas: 0, despesas: 0 } : doMes(k)))
+  const mesesAno = Array.from({ length: 12 }, (_, i) => `${ano}-${pad(i + 1)}`)
+    .map((k) => (k > kAtual ? { k, n: 0, receitas: 0, despesas: 0 } : { ...doMes(k), inv: aporteDe(k) }))
+  // o ano inteiro, como se fosse um mês
+  const somaSeg = (campo) => mesesAno.reduce((s, m) => s + (m[campo] || 0), 0)
+  const juntaCat = (campo) => {
+    const mp = new Map()
+    for (const m of mesesAno) for (const c of m[campo] || []) { const x = mp.get(c.nome) || { ...c, v: 0 }; x.v += c.v; mp.set(c.nome, x) }
+    return [...mp.values()].sort((a, b) => b.v - a.v)
+  }
+  const comInv = mesesAno.filter((m) => m.inv && !m.inv.vazio)
   const anual = {
-    meses: mesesAno,
-    receitas: mesesAno.reduce((s, m) => s + m.receitas, 0),
-    despesas: mesesAno.reduce((s, m) => s + m.despesas, 0),
+    k: 'ano', ano, meses: mesesAno,
+    receitas: somaSeg('receitas'), despesas: somaSeg('despesas'), despesasBrutas: somaSeg('despesasBrutas'), reembolsos: somaSeg('reembolsos'),
+    receitasCat: juntaCat('receitasCat'), despesasCat: juntaCat('despesasCat'),
     comDados: mesesAno.filter((m) => m.n > 0).length,
+    inv: comInv.length ? {
+      vazio: false, carteira: comInv.reduce((s, m) => s + m.inv.carteira, 0), reserva: comInv.reduce((s, m) => s + m.inv.reserva, 0),
+      realoc: comInv.reduce((s, m) => s + m.inv.realoc, 0), apAplicado: comInv.reduce((s, m) => s + m.inv.apAplicado, 0), desde: comInv[0].k,
+    } : null,
   }
 
   // média de gastos dos 3 meses anteriores (para a reserva em meses)

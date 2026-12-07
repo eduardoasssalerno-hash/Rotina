@@ -644,11 +644,16 @@ button.din-ap-col.sel, button.din-botao.sel, button.din-anual-col.sel { backgrou
 .din-itens em { font-style: normal; font-size: 11px; font-weight: 800; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: var(--neutro); color: var(--suave); }
 .din-itens em.c { background: var(--acento-claro); color: var(--acento); }
 .din-itens em.r { background: var(--verde-claro); color: var(--verde); }
+.din-ano-btn { align-self: flex-start; font: inherit; font-size: 13.5px; font-weight: 700; color: var(--acento); background: var(--acento-claro); border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer; margin-bottom: 4px; }
+.din-ano-btn.sel { border-color: var(--acento); }
+.din-media { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--suave); padding: 2px 0 8px; }
+.din-media b { color: var(--tinta); }
 .din-ano { display: inline-flex; align-items: center; gap: 6px; }
-.din-totais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 4px 0 8px; }
+.din-totais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 4px 0 8px; }
 .din-totais > div { display: flex; flex-direction: column; gap: 2px; background: var(--superficie-2); border: 1px solid var(--linha); border-radius: 14px; padding: 10px 14px; }
 .din-totais strong { font-family: var(--titulo); font-size: 21px; font-weight: 600; }
-@media (max-width: 599px) { .din-totais { grid-template-columns: 1fr; } .din-anual .barra-valor { visibility: hidden; } .din-anual { gap: 2px; } }
+@media (max-width: 899px) { .din-totais { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .din-totais strong { font-size: 18px; } .din-anual .barra-valor { visibility: hidden; } .din-anual { gap: 2px; } }
 .pt.din-receita, .din-anual-barras i.receita { background: #2E9E5B; }
 .pt.din-despesa, .din-anual-barras i.despesa { background: var(--laranja); }
 .din-anual { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 4px; margin: 6px 0 4px; }
