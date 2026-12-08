@@ -3,6 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from aula_base import *  # noqa
+from diagramas import SwapCambial  # noqa: E402
 
 AULAS = {}
 
@@ -125,6 +126,7 @@ AULAS["A03"] = dict(
     "mercado contra a alta do dólar sem gastar reservas: equivale a vender dólar no futuro.",
     "• <b>Paridade coberta de juros:</b> câmbio futuro = câmbio à vista × (1 + juro no Brasil) / (1 + juro em dólar).",
     "• <b>Cupom cambial:</b> juro em dólar pago no Brasil = (1 + DI) / (1 + variação cambial) − 1."])),
+  ("Swap cambial do BC, desenhado", ("flow", SwapCambial())),
   ("Política fiscal", ("texto", [
     "• <b>Resultado primário</b> = receitas − despesas, <b>sem os juros</b>. <b>Resultado nominal</b> = primário − juros da "
     "dívida.",
