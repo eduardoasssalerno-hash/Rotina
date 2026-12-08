@@ -1,0 +1,100 @@
+{
+ "tarefa_id": "00000000-0000-0000-0000-000000000000",
+ "arquivo": "Correcao_Aula_CFG_A03",
+ "atividade": "CFG Aula A03 - Câmbio, setor externo e política fiscal",
+ "materia": "Certificação CFG (ANBIMA)",
+ "data": "08/12/2026",
+ "nota": 8.8,
+ "minutos_real": 60,
+ "bem": "Acertou 7 das 8, incluindo as duas contas (paridade coberta e cupom cambial) feitas com a fórmula certa. Balanço de pagamentos, primário × nominal e crowding out estão bem anotados.",
+ "mal": "Errou a 7 (swap cambial): marcou C, mas a certa é a D, e as suas próprias anotações dizem o certo: o BC paga a variação do dólar e recebe juros, protegendo contra a alta sem usar reservas. Nas anotações, ajustar a curva de Laffer e a conta capital.",
+ "questoes": [
+  {
+   "numero": "1",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Dólar de R$ 5,00 para R$ 5,50",
+   "sua_resposta": "B) o real se depreciou, o que tende a favorecer as exportações",
+   "comentario": "Certo. Mais reais por dólar = real mais fraco: exportar fica melhor, importar fica pior e a inflação tende a subir."
+  },
+  {
+   "numero": "2",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "A balança comercial faz parte da conta",
+   "sua_resposta": "D) de transações correntes",
+   "comentario": "Certo, igual às suas anotações."
+  },
+  {
+   "numero": "3",
+   "status": "certo",
+   "tipo": "calculo",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Dólar futuro pela paridade coberta",
+   "sua_resposta": "B) R$ 5,29",
+   "comentario": "Certo: 5 × 1,10 ÷ 1,04 = 5,288 ≈ 5,29. Boa conta."
+  },
+  {
+   "numero": "4",
+   "status": "certo",
+   "tipo": "calculo",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Cupom cambial com DI de 10% e dólar subindo 5%",
+   "sua_resposta": "A) 4,76%",
+   "comentario": "Certo: 1,10 ÷ 1,05 − 1 = 4,76%."
+  },
+  {
+   "numero": "5",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Resultado primário",
+   "sua_resposta": "C) receitas − despesas, sem os juros da dívida",
+   "comentario": "Certo."
+  },
+  {
+   "numero": "6",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Crowding out",
+   "sua_resposta": "B) gasto público ↑ → juros ↑ → investimento privado ↓",
+   "comentario": "Certo."
+  },
+  {
+   "numero": "7",
+   "status": "errado",
+   "tipo": "teoria",
+   "valor": 0,
+   "pontos": "0 de 1",
+   "enunciado": "Swap cambial tradicional do BC",
+   "sua_resposta": "C) compra dólares no mercado futuro",
+   "comentario": "A certa é a D: o BC assume a ponta que PAGA a variação do dólar e RECEBE juros (DI). É exatamente o que você anotou (\"o BC assume o dólar do tomador, tomando o risco cambial\"), então foi deslize na hora de marcar. O swap protege o mercado contra a alta do dólar sem o BC gastar reservas; ele não compra dólar (C) nem vende das reservas (A)."
+  },
+  {
+   "numero": "8",
+   "status": "certo",
+   "tipo": "teoria",
+   "valor": 1,
+   "pontos": "1 de 1",
+   "enunciado": "Aumento de preço com demanda inelástica",
+   "sua_resposta": "A) aumentar a receita total",
+   "comentario": "Certo. |ε| < 1: a quantidade cai menos do que o preço sobe."
+  }
+ ],
+ "proximos_passos": [
+  "Swap cambial do BC: guarde a frase \"BC paga a variação do dólar e recebe DI\". Ele vende proteção (hedge) ao mercado, sem mexer nas reservas.",
+  "Curva de Laffer: não é parecida com utilidade. Ela liga alíquota e arrecadação: até um ponto, subir o imposto aumenta a arrecadação; passando desse ponto, subir o imposto REDUZ a arrecadação (as pessoas produzem menos ou sonegam).",
+  "Conta capital: são transferências unilaterais de capital (ex.: perdão de dívida, compra e venda de marcas e patentes). Investimento direto e em carteira ficam na conta financeira, como você anotou.",
+  "Seguir para a Aula A04 (valor do dinheiro no tempo)."
+ ],
+ "nota_tempo": "Feita em cerca de 1 hora (aula + 8 questões), perto dos 75 minutos previstos. 2 questões de cálculo (3 e 4), as duas certas; 6 de teoria, com 1 erro (a 7)."
+}
