@@ -3,7 +3,8 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from aula_base import *  # noqa
-from diagramas import SwapCambial  # noqa: E402
+from diagramas import (SwapCambial, TempoJuros, SeriesPagamento, CurvaNormal, TesteHipotese,  # noqa: E402
+                       CaminhoOrdem, OfertaPublica, DescobertoSegmentos)
 
 AULAS = {}
 
@@ -204,6 +205,7 @@ AULAS["A04"] = dict(
      "2% a.m. → 26,82% a.a. efetiva"],
     ["Dias úteis", "fator = (1 + i)^(du/252)", "12% a.a. por 126 du → 1,12^0,5 = 5,83%"],
     ["Contínua", "fator = e^(r × t)", "10% a.a. contínua → e^0,1 − 1 = 10,52%"]], [0.2, 0.4, 0.4])),
+  ("Desenhando: capitalizar, descontar e taxa efetiva", ("flow", TempoJuros())),
  ],
  conta=[("Taxa equivalente", "1,5% a.m. → anual: 1,015 × 1,015… (12 vezes) = 1,1956 → 19,56%. Na calculadora: 1,015, "
          "depois “×=” onze vezes (ou x^y se houver)."),
@@ -268,6 +270,7 @@ AULAS["A05"] = dict(
     "• <b>Sem calculadora financeira</b>: calcule (1 + i)ⁿ multiplicando, depois aplique a fórmula. Para prazos curtos, some os "
     "valores presentes um a um, que é mais rápido.",
     "• Na perpetuidade crescente, use o fluxo do <b>próximo</b> período. Se a questão der o fluxo de hoje, multiplique por (1 + g)."])),
+  ("Desenhando: quando cai cada parcela", ("flow", SeriesPagamento())),
  ],
  conta=[("Anuidade de 3 anos", "3 parcelas de 1.000 a 10%: 1.000/1,1 + 1.000/1,21 + 1.000/1,331 = 909,09 + 826,45 + 751,31 = 2.486,85."),
         ("Mesma, antecipada", "2.486,85 × 1,10 = 2.735,54."),
@@ -333,6 +336,7 @@ AULAS["A06"] = dict(
     "• <b>Lognormal:</b> não admite valores negativos e tem assimetria positiva: modela <b>preços</b> de ativos.",
     "• <b>t de Student:</b> parecida com a normal, com caudas mais grossas; usada com amostras pequenas.",
     "• <b>Carteira de 2 ativos:</b> E(Rp) = wA·RA + wB·RB · σp² = wA²σA² + wB²σB² + 2·wA·wB·Cov(A,B)."])),
+  ("Desenhando: a curva normal", ("flow", CurvaNormal())),
  ],
  conta=[("Covariância", "ρ = −0,65, σA = 5%, σB = 8%: Cov = −0,65 × 0,05 × 0,08 = −0,0026 (o erro do diagnóstico)."),
         ("Risco da carteira", "60% em A (σ 20%) e 40% em B (σ 10%), ρ = 0: σ² = 0,36 × 0,04 + 0,16 × 0,01 = 0,016 → σ = 12,65%."),
@@ -395,6 +399,7 @@ AULAS["A07"] = dict(
     ["R²", "Parcela da variação de Y explicada pelo modelo. R² = 0,9 explica mais que 0,7."],
     ["Teste t", "Significância de cada coeficiente."],
     ["Teste F / ANOVA", "Significância conjunta do modelo (todos os β = 0?)."]], [0.22, 0.78])),
+  ("Desenhando: o teste de hipótese", ("flow", TesteHipotese())),
  ],
  conta=[("Erro padrão", "σ = 20, n = 100: 20/√100 = 2."),
         ("Intervalo de 95%", "Média 50, σ = 10, n = 25: erro padrão = 10/5 = 2 → 50 ± 1,96 × 2 = [46,08; 53,92]."),
@@ -464,6 +469,7 @@ AULAS["A08"] = dict(
     "• A B3 é <b>contraparte central</b>: se um lado não paga, a câmara garante a liquidação ao outro (com as garantias "
     "depositadas pelos participantes).",
     "• Custos: corretagem (da corretora), emolumentos e taxa de liquidação (da B3)."])),
+  ("Desenhando: o caminho de uma ordem", ("flow", CaminhoOrdem())),
  ],
  barras=[("Tipos de ordem", "≈ 1 por prova", 8), ("Primário × secundário", "frequente", 7), ("Bolsa × balcão", "frequente", 6),
          ("Formador de mercado", "às vezes", 5), ("Liquidação e contraparte central", "às vezes", 4)],
@@ -532,6 +538,7 @@ AULAS["A09"] = dict(
     "<b>ordinário</b> (com análise prévia da CVM) e <b>automático</b> (registro sem análise prévia, em hipóteses previstas). "
     "Os detalhes da norma ficam para a Aula A39.",
     "• <b>Preço depois de um follow-on primário:</b> (valor de mercado antigo + dinheiro novo) ÷ total de ações."])),
+  ("Desenhando: a oferta pública", ("flow", OfertaPublica())),
  ],
  conta=[("Preço depois do follow-on", "1 milhão de ações a R$ 50 + 500 mil novas a R$ 40: (50 milhões + 20 milhões) / 1,5 "
          "milhão = R$ 46,67."), ("Diluição", "Quem tinha 10% e não comprou na oferta: 100 mil / 1,5 milhão = 6,67%.")],
@@ -607,6 +614,7 @@ AULAS["A10"] = dict(
     "• <b>Tag along</b> é o direito do minoritário de vender as suas ações junto com o controlador, quando o controle é vendido.",
     "• Pela Lei das S.A., é de <b>80%</b> do preço pago ao controlador, só para ações <b>ordinárias</b>.",
     "• Novo Mercado e Nível 2 elevam para <b>100%</b> (no Nível 2, também para as preferenciais)."])),
+  ("Desenhando: venda a descoberto e segmentos", ("flow", DescobertoSegmentos())),
  ],
  barras=[("Novo Mercado × Nível 2 × Nível 1", "≈ 1 por prova", 9), ("Venda a descoberto e aluguel", "frequente", 7),
          ("Tag along (80% × 100%)", "frequente", 6), ("Conta margem e chamada de margem", "às vezes", 4),
