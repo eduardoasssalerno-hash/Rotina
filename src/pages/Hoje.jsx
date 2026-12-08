@@ -16,6 +16,8 @@ import TodosBloco from '../components/TodosBloco.jsx'
 import { useTodosFixos } from '../lib/todosFixos.js'
 import Feedback from '../components/Feedback.jsx'
 import { Cabecalho } from './Shell.jsx'
+import Revisao from '../components/Revisao.jsx'
+import { filaDoDia } from '../lib/revisao.js'
 
 // Hora atual, atualizada a cada minuto (para destacar o que está acontecendo agora)
 export function useAgora() {
@@ -46,6 +48,8 @@ export default function Hoje() {
     setVolta(Math.min(399, Math.max(-365, n)))
   }
   const [editando, setEditando] = useState(null) // tarefa, ou {} para nova
+  const [revisando, setRevisando] = useState(null) // fila congelada da revisão aberta
+  const rev = filaDoDia(d)
   const folga = folgaEm(d, iso)
   const itens = itensDoDia(d, dia)
   const soltas = tarefasSemHora(d, dia)
@@ -78,6 +82,21 @@ export default function Hoje() {
         {!ehHoje && <button type="button" className="btn btn-sec btn-peq" onClick={() => setVolta(0)}>Hoje</button>}
       </div>
       {folga && <div className="info">{ehHoje ? 'Hoje é' : volta < 0 ? 'Vai ser' : 'Foi'} {folga.nome}: sem aula e sem estágio.</div>}
+
+      {ehHoje && rev.total > 0 && (
+        <section className={`cartao revisao-aviso ${rev.fila.length ? 'pendente' : ''}`}>
+          <div className="revisao-aviso-icone" aria-hidden="true"><Icone nome="livro" tamanho={24} /></div>
+          <div className="revisao-aviso-textos">
+            <strong>{rev.fila.length ? `Revisão de hoje: ${rev.fila.length} ${rev.fila.length === 1 ? 'cartão' : 'cartões'}` : 'Revisão em dia'}</strong>
+            <span className="suave">
+              {rev.fila.length
+                ? `aulas vistas e questões que você errou${rev.pendentes > rev.fila.length ? ` · ${rev.pendentes - rev.fila.length} ficam para amanhã (limite de 20)` : ''}`
+                : `${rev.revisadosHoje ? `${rev.revisadosHoje} revisados hoje · ` : ''}amanhã: ${rev.amanha} · ${rev.bloqueados} esperando a aula ser feita`}
+            </span>
+          </div>
+          {rev.fila.length > 0 && <button type="button" className="btn btn-primario" onClick={() => setRevisando(rev.fila)}>Revisar</button>}
+        </section>
+      )}
 
       <div className="grade-hoje">
         <div className="coluna">
@@ -151,6 +170,7 @@ export default function Hoje() {
         </div>
       </div>
       {editando && <EditorTarefa tarefa={editando.id ? editando : null} padrao={{ dia: iso }} aoFechar={() => setEditando(null)} />}
+      {revisando && <Revisao fila={revisando} aoFechar={() => setRevisando(null)} />}
     </div>
   )
 }
