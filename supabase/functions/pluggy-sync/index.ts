@@ -137,7 +137,8 @@ Deno.serve(async (req) => {
             return {
               externo_id: String(t.id), conta_id: conta.id, origem: 'openfinance', dia: diaLocal(t.date), valor,
               tipo: cl.tipo, categoria_id: cl.categoria_id,
-              grupo: cl.grupo ?? null, parte_minha: cl.parte_minha != null ? Math.min(cl.parte_minha, valor) : null,
+              // a sua parte só sai do pró-labore principal; um complemento menor (ex.: +R$ 100) é todo do AP
+              grupo: cl.grupo ?? null, parte_minha: cl.parte_minha != null && valor > cl.parte_minha ? cl.parte_minha : null,
               descricao: String(t.description || texto || banco).slice(0, 200),
               texto_banco: texto.slice(0, 300) || null,
               categoria_banco: t.category ? String(t.category).slice(0, 120) : null,
