@@ -28,6 +28,12 @@ export default function Treino() {
   const planos = planosAtivos(d)
   // cada dia tem os seus treinos, na ordem do horário (sábado: Calistenia e depois Pliometria)
   const doDia = planos.filter((p) => p.dias.includes(dia.getDay())).sort(porHora)
+  // fim de semana: repor os treinos da semana (seg a sex) que ficaram sem concluir (pedido de 25/12/2026)
+  const fds = dia.getDay() === 6 || dia.getDay() === 0
+  const segunda = isoDia(addDias(dia, -((dia.getDay() + 6) % 7)))
+  const reposicao = fds ? planos.filter((p) => p.principal && p.dias.some((n) => n >= 1 && n <= 5) && !doDia.includes(p)
+    && (d.treinos.some((t) => t.dia === iso && t.plano_id === p.id)
+      || !d.treinos.some((t) => t.plano_id === p.id && t.concluido && t.dia >= segunda && t.dia < iso))).sort((x, y) => x.ordem - y.ordem) : []
   const pendente = d.treinos.filter((t) => t.concluido && !t.dor && t.dia < isoDia(hoje())).sort((a, b) => b.dia.localeCompare(a.dia))[0]
   const semana = planos.filter((p) => p.dias.length).map((p) => `${p.nome}: ${diasTxt(p)}`).join(' · ')
 
@@ -42,14 +48,16 @@ export default function Treino() {
         {iso !== isoDia(hoje()) && <button type="button" className="btn btn-sec btn-peq" onClick={() => setDia(hoje())}>Hoje</button>}
       </div>
       {!planos.length && <div className="cartao"><Vazio>Nenhum treino cadastrado.</Vazio></div>}
-      {planos.length > 0 && !doDia.length && <div className="info">Nenhum treino marcado para este dia.</div>}
+      {planos.length > 0 && !doDia.length && !reposicao.length && <div className="info">{fds ? 'Semana completa: nenhum treino para repor.' : 'Nenhum treino marcado para este dia.'}</div>}
       {doDia.map((p) => <TreinoDoDia key={`${iso}-${p.id}`} iso={iso} plano={p} />)}
+      {reposicao.length > 0 && <div className="info">Reposição: treinos desta semana que ficaram faltando. Faça o que quiser repor hoje.</div>}
+      {reposicao.map((p) => <TreinoDoDia key={`${iso}-${p.id}`} iso={iso} plano={p} reposicao />)}
       <Historico />
     </div>
   )
 }
 
-function TreinoDoDia({ iso, plano }) {
+function TreinoDoDia({ iso, plano, reposicao = false }) {
   const dados = useDados()
   const { d, salvar } = dados
   const toast = useToast()
@@ -84,7 +92,7 @@ function TreinoDoDia({ iso, plano }) {
   return (
     <section className="cartao treino">
       <div className="cab-cartao">
-        <h2>{plano.nome}{plano.inicio ? ` · ${plano.inicio.slice(0, 5)}` : ''} {treino?.concluido && <span className="tag tag-verde">Concluído</span>}</h2>
+        <h2>{plano.nome}{reposicao ? ` · reposição (${diasTxt(plano)})` : plano.inicio ? ` · ${plano.inicio.slice(0, 5)}` : ''} {treino?.concluido && <span className="tag tag-verde">Concluído</span>}</h2>
         <span className="suave">{comCarga ? 'Anote as repetições e a carga (kg) de cada série' : 'Anote quanto fez em cada série'}</span>
       </div>
       {plano.descricao && <div className="caixa caixa-atencao regras-plano"><strong>Antes de começar</strong><span>{plano.descricao}</span></div>}

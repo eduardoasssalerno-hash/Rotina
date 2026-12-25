@@ -8,7 +8,6 @@ import Exercicio from './Exercicio.jsx'
 // Cada exercício é uma escada (proximo_id). O nível atual é o exercício ativo; a meta para subir
 // é chegar ao topo da faixa (faixa_max) em todas as séries.
 
-const BARRA = ['Pendurado', 'Escapular', 'Isometria no topo', 'Negativa', 'Com impulso', '1ª barra', '3 × 5', '10 barras']
 const fmtKg = (n) => String(Number(n)).replace('.', ',')
 
 export default function MetasTreino() {
@@ -54,12 +53,6 @@ export default function MetasTreino() {
         {plano.escadas.map((e) => <CartaoExercicio key={e.atual.id} e={e} />)}
       </div>
 
-      <section className="cartao trn-barra">
-        <div className="cab-cartao"><h2>Barra fixa</h2><span className="suave">desbloqueia quando a barra chegar</span></div>
-        <ol className="trn-mini">
-          {BARRA.map((n, i) => <li key={n}><span><Cadeado /></span>{i + 1}. {n}</li>)}
-        </ol>
-      </section>
     </div>
   )
 }
