@@ -1020,3 +1020,7 @@ button.din-ap-col.sel, button.din-botao.sel, button.din-anual-col.sel { backgrou
   .revisao-notas .btn { flex: 1; padding: 6px 8px; }
   .rascunho-folha { height: 360px; }
 }
+
+/* Ajustes → Contas da família */
+.senha-linha { display: flex; gap: 8px; align-items: center; }
+.senha-linha input { flex: 1; min-width: 0; }

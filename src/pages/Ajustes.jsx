@@ -4,11 +4,14 @@ import { useSessao } from '../lib/sessao.jsx'
 import { temaAtual, trocarTema } from '../lib/tema.js'
 import { Icone, Segmentos } from '../components/ui.jsx'
 import { Cabecalho } from './Shell.jsx'
+import ContasFamilia from '../components/ContasFamilia.jsx'
+import { useFinanceiro } from '../lib/perfil.js'
 
 export default function Ajustes() {
   const { user, sair } = useSessao()
   const { d, salvar } = useDados()
   const [tema, setTema] = useState(temaAtual())
+  const fin = useFinanceiro()
   const areas = [...d.areas].sort((a, b) => a.ordem - b.ordem)
 
   return (
@@ -39,6 +42,7 @@ export default function Ajustes() {
             <p className="suave">O login vale só para esta aba. Os seus dados ficam protegidos no banco: só a sua conta vê e mexe neles.</p>
             <button type="button" className="btn btn-sec" onClick={sair}><Icone nome="sair" tamanho={18} />Sair</button>
           </section>
+          {!fin && <ContasFamilia />}
         </div>
       </div>
     </div>
