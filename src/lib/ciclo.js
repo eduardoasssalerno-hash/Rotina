@@ -4,6 +4,11 @@
 // cair antes do 5º dia útil, o mês começa no dia em que caiu.
 import { addDias, isoDia, pad } from './util.js'
 
+// Perfil financeiro (conta da mãe): o mês é o do calendário, do dia 1 ao último dia
+let calendario = false
+export function usarMesCalendario(sim) { calendario = !!sim }
+export const mesCalendario = () => calendario
+
 function pascoa(ano) {
   const a = ano % 19, b = Math.floor(ano / 100), c = ano % 100, d = Math.floor(b / 4), e = b % 4
   const f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30
@@ -51,6 +56,7 @@ export const diasSalario = (d) => {
 // Mês financeiro com nome do mês (chave "2026-12"): { k, inicio, fim } em ISO (fim incluso)
 export function ciclo(k, salarios = []) {
   const [a, m] = k.split('-').map(Number)
+  if (calendario) return { k, inicio: `${k}-01`, fim: isoDia(new Date(a, m, 0)) }
   const inicio = inicioCiclo(a, m - 1, salarios)
   const prox = new Date(a, m, 1)
   const fim = isoDia(addDias(new Date(`${inicioCiclo(prox.getFullYear(), prox.getMonth(), salarios)}T12:00:00`), -1))
@@ -61,7 +67,7 @@ export function ciclo(k, salarios = []) {
 export function chaveCiclo(data, salarios = []) {
   const iso = isoDia(data)
   const k = `${data.getFullYear()}-${pad(data.getMonth() + 1)}`
-  if (iso >= ciclo(k, salarios).inicio) return k
+  if (calendario || iso >= ciclo(k, salarios).inicio) return k
   const ant = new Date(data.getFullYear(), data.getMonth() - 1, 1)
   return `${ant.getFullYear()}-${pad(ant.getMonth() + 1)}`
 }

@@ -13,6 +13,8 @@ import Foco from './Foco.jsx'
 import Habitos from './Habitos.jsx'
 import Metas from './Metas.jsx'
 import Dinheiro from './Dinheiro.jsx'
+import { useFinanceiro } from '../lib/perfil.js'
+import { usarMesCalendario } from '../lib/ciclo.js'
 
 export const MENU = [
   { to: '/', nome: 'Diário', icone: 'hoje' },
@@ -36,6 +38,14 @@ const ABAS = [
   { to: '/mais', nome: 'Mais', icone: 'menu', inclui: ['/mais', '/tarefas', '/relatorios', '/ajustes', '/treino', '/foco', '/habitos', '/metas'] },
 ]
 
+// Perfil financeiro (conta da mãe): só Dinheiro, Metas (painel Dinheiro) e Ajustes
+const MENU_FIN = [
+  { to: '/dinheiro', nome: 'Dinheiro', icone: 'dinheiro' },
+  { to: '/metas', nome: 'Metas', icone: 'bandeira' },
+]
+const ABAS_FIN = [...MENU_FIN, { to: '/ajustes', nome: 'Ajustes', icone: 'ajustes' }]
+const TELAS_FIN = { '/': Dinheiro, '/dinheiro': Dinheiro, '/metas': Metas, '/ajustes': Ajustes }
+
 const TELAS = { '/': Hoje, '/semana': Semana, '/planetas': Planetas, '/tarefas': Tarefas, '/treino': Treino, '/ajustes': Ajustes, '/relatorios': Relatorios, '/mais': Mais, '/foco': Foco, '/habitos': Habitos, '/metas': Metas, '/dinheiro': Dinheiro }
 
 export default function Shell({ path }) {
@@ -49,13 +59,19 @@ export default function Shell({ path }) {
 
 function Estrutura({ path }) {
   const { pronto, erro, carregar } = useDados()
-  const Tela = TELAS[path] || Hoje
-  const ativo = (to) => (to === '/' ? path === '/' || !TELAS[path] : path.startsWith(to))
+  const fin = useFinanceiro()
+  usarMesCalendario(fin)
+  const telas = fin ? TELAS_FIN : TELAS
+  const menu = fin ? MENU_FIN : MENU
+  const abas = fin ? ABAS_FIN : ABAS
+  const Tela = telas[path] || (fin ? Dinheiro : Hoje)
+  // no perfil financeiro, a tela inicial ("/") é o Dinheiro
+  const ativo = (to) => (fin && to === '/dinheiro' && (path === '/' || !telas[path])) || (to === '/' ? path === '/' || !telas[path] : path.startsWith(to))
   return (
     <div className="app">
       <nav className="lado" aria-label="Menu principal">
         <Link to="/" className="lado-marca"><Logo tamanho={26} /><span>3S Rotina</span></Link>
-        {MENU.map((m) => (
+        {menu.map((m) => (
           <Link key={m.to} to={m.to} className={ativo(m.to) ? 'ativo' : ''} aria-current={ativo(m.to) ? 'page' : undefined}>
             <Icone nome={m.icone} />{m.nome}
           </Link>
@@ -75,8 +91,8 @@ function Estrutura({ path }) {
         ) : pronto ? <Tela /> : <Carregando />}
       </main>
 
-      <nav className="abas" aria-label="Menu principal">
-        {ABAS.map((m) => {
+      <nav className="abas" aria-label="Menu principal" style={fin ? { gridTemplateColumns: `repeat(${abas.length}, 1fr)` } : undefined}>
+        {abas.map((m) => {
           const sim = m.inclui ? m.inclui.some((r) => path.startsWith(r)) : ativo(m.to)
           return (
             <Link key={m.to} to={m.to} className={sim ? 'ativo' : ''} aria-current={sim ? 'page' : undefined}>

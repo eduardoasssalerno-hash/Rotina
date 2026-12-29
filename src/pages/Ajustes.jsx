@@ -21,7 +21,7 @@ export default function Ajustes() {
             <Segmentos label="Tema" value={tema} onChange={(v) => { setTema(v); trocarTema(v) }}
               options={[{ v: 'claro', label: 'Claro' }, { v: 'escuro', label: 'Escuro' }]} />
           </section>
-          <section className="cartao">
+          {areas.length > 0 && <section className="cartao">
             <div className="cab-cartao"><h2>Áreas e cores</h2></div>
             <p className="suave">As cores aparecem nas faixas das tarefas e nos blocos da semana.</p>
             {areas.map((a) => (
@@ -30,7 +30,7 @@ export default function Ajustes() {
                 <span>{a.nome}</span>
               </div>
             ))}
-          </section>
+          </section>}
         </div>
         <div className="coluna">
           <section className="cartao">

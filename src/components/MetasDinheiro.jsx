@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useDados } from '../lib/dados.jsx'
 import { addDias, dataCurta, deIso, hoje, isoDia, MESES, pad, reais } from '../lib/util.js'
-import { chaveCiclo, ciclo, diasSalario, dentro } from '../lib/ciclo.js'
+import { chaveCiclo, ciclo, diasSalario, dentro, mesCalendario } from '../lib/ciclo.js'
 
 // Metas → Dinheiro (pedidos do Eduardo em 07/12/2026):
 // patrimônio dividido em carteira e reserva de emergência (caixinha), aportes mês a mês,
@@ -12,6 +12,8 @@ import { chaveCiclo, ciclo, diasSalario, dentro } from '../lib/ciclo.js'
 const META_RESERVA = 6 // meses de gastos
 // Aportes e evolução só contam a partir deste mês: antes disso o extrato mistura AP e trocas (pedido de 07/12)
 const APORTES_DESDE = '2026-11'
+// perfil financeiro (conta da mãe, mês do calendário): conta desde o primeiro mês com dados
+const desdeAportes = () => (mesCalendario() ? '0000-00' : APORTES_DESDE)
 const chave = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
 const nomeDe = (k) => MESES[Number(k.slice(5, 7)) - 1]
 const mesCurto = (k) => nomeDe(k).slice(0, 3)
@@ -62,7 +64,7 @@ export default function MetasDinheiro() {
         <div className="cfg-titulo">
           <div>
             <h2>Patrimônio</h2>
-            <span className="suave">Carteira (Tesouro e ações) + reserva de emergência (caixinha) · sem o AP · {nomeDe(r.kAtual)}: {periodo(r.cicloAtual)} (do 5º dia útil ao seguinte)</span>
+            <span className="suave">Carteira (Tesouro e ações) + reserva de emergência (caixinha){mesCalendario() ? '' : ' · sem o AP'} · {nomeDe(r.kAtual)}: {periodo(r.cicloAtual)}{mesCalendario() ? '' : ' (do 5º dia útil ao seguinte)'}</span>
           </div>
         </div>
         <div className="cfg-kpis">
@@ -80,7 +82,7 @@ export default function MetasDinheiro() {
 
       <div className="grade-2 cfg-baixo">
         <section className="cartao">
-          <div className="cab-cartao"><h2>Aportes mês a mês</h2><span className="suave">dinheiro novo investido · sem o AP</span></div>
+          <div className="cab-cartao"><h2>Aportes mês a mês</h2><span className="suave">dinheiro novo investido{mesCalendario() ? '' : ' · sem o AP'}</span></div>
           <Legenda troca />
           <div className="din-ap" style={{ '--n': r.aportes.length }}>
             {r.aportes.map((m) => {
@@ -99,7 +101,7 @@ export default function MetasDinheiro() {
             })}
           </div>
           {ap ? <DetalheAporte m={ap} aoFechar={() => setSelAp(null)} /> : (
-            <p className="suave">Toque numa barra para ver o que está dentro. Conta a partir de {nomeDe(APORTES_DESDE)}; antes disso fica em branco. * mês em andamento.</p>
+            <p className="suave">Toque numa barra para ver o que está dentro. {mesCalendario() ? '' : `Conta a partir de ${nomeDe(APORTES_DESDE)}; antes disso fica em branco. `}* mês em andamento.</p>
           )}
         </section>
 
@@ -162,7 +164,7 @@ export default function MetasDinheiro() {
           )))}
         </div>
         {mesAno ? <DetalheMes m={mesAno} aoFechar={() => setSelAno(null)} /> : (
-          <p className="suave">O número embaixo de cada mês é o que sobrou (receitas − despesas). Toque num mês para ver as categorias e quanto foi investido. Sem o AP e sem transferências; reembolsos descontam das despesas. * mês em andamento.</p>
+          <p className="suave">O número embaixo de cada mês é o que sobrou (receitas − despesas). Toque num mês para ver as categorias e quanto foi investido. {mesCalendario() ? 'Sem' : 'Sem o AP e sem'} transferências; reembolsos descontam das despesas. * mês em andamento.</p>
         )}
       </section>
     </div>
@@ -260,7 +262,7 @@ function DetalheMes({ m, aoFechar }) {
           {inv.apAplicado > 0 && <Linha rotulo={<span className="din-recuo">Dinheiro do AP (fora)</span>} valor={reais(inv.apAplicado)} />}
           {!ehAno && <Linha rotulo="Ficou na conta" valor={reais(sobra - investido)} cls={sobra - investido < 0 ? 'txt-laranja' : ''} sub="sobrou − investido" />}
         </>
-      ) : <p className="suave">Investimentos: {ehAno ? 'sem dados neste ano' : `contam a partir de ${nomeDe(APORTES_DESDE)}`}.</p>}
+      ) : <p className="suave">Investimentos: {ehAno ? 'sem dados neste ano' : (mesCalendario() ? 'sem dados neste mês' : `contam a partir de ${nomeDe(APORTES_DESDE)}`)}.</p>}
     </Caixa>
   )
 }
@@ -358,7 +360,7 @@ function calcular(d, ano) {
   const aporteDe = (k) => {
     const x = porMes[k] || { carteira: 0, reserva: 0, apAplicado: 0, itens: [] }
     const realoc = Math.min(Math.max(0, -x.reserva), Math.max(0, x.carteira))
-    return { k, ciclo: cic(k), vazio: k < APORTES_DESDE, carteiraBruto: x.carteira, reservaBruto: x.reserva, realoc, carteira: x.carteira - realoc, reserva: x.reserva + realoc, apAplicado: x.apAplicado, itens: x.itens }
+    return { k, ciclo: cic(k), vazio: k < desdeAportes(), carteiraBruto: x.carteira, reservaBruto: x.reserva, realoc, carteira: x.carteira - realoc, reserva: x.reserva + realoc, apAplicado: x.apAplicado, itens: x.itens }
   }
   const aportes = ks.map(aporteDe)
   const liq = (m) => m.carteira + m.reserva
@@ -374,7 +376,7 @@ function calcular(d, ano) {
     if (i === ks.length - 1) { evolucao.unshift({ k, ciclo: cic(k), carteira, reserva }); continue }
     depois.carteira += aportes[i + 1].carteiraBruto
     depois.reserva += aportes[i + 1].reservaBruto
-    evolucao.unshift({ k, ciclo: cic(k), vazio: k < APORTES_DESDE, carteira: Math.max(0, carteira - depois.carteira), reserva: Math.max(0, reserva - depois.reserva) })
+    evolucao.unshift({ k, ciclo: cic(k), vazio: k < desdeAportes(), carteira: Math.max(0, carteira - depois.carteira), reserva: Math.max(0, reserva - depois.reserva) })
   }
 
   // ---- receitas e despesas por mês financeiro (mesmas contas da aba Dinheiro)

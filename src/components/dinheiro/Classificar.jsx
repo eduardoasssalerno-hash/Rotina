@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDados } from '../../lib/dados.jsx'
+import { useFinanceiro } from '../../lib/perfil.js'
 import { dataCurta, deIso, reais } from '../../lib/util.js'
 import { Botao, Field, Modal, useToast } from '../ui.jsx'
 
@@ -17,6 +18,7 @@ export const textoDe = (l) => l.texto_banco || l.descricao || ''
 // Classifica, um por um, os lançamentos do banco que ficaram sem categoria
 export default function Classificar({ lista, aoFechar }) {
   const { d, salvar } = useDados()
+  const fin = useFinanceiro()
   const toast = useToast()
   const [i, setI] = useState(0)
   const l = lista[i]
@@ -78,9 +80,9 @@ export default function Classificar({ lista, aoFechar }) {
               <i style={{ background: c.cor }} aria-hidden="true" />{c.nome}
             </button>
           ))}
-          <button type="button" className={`chip ${mae ? 'ativo' : ''}`} aria-pressed={mae} onClick={() => { setMae(true); setTransf(false); setCat(null) }}>
+          {!fin && <button type="button" className={`chip ${mae ? 'ativo' : ''}`} aria-pressed={mae} onClick={() => { setMae(true); setTransf(false); setCat(null) }}>
             AP
-          </button>
+          </button>}
           <button type="button" className={`chip ${transf ? 'ativo' : ''}`} aria-pressed={transf} onClick={() => { setTransf(true); setMae(false); setCat(null) }}>
             Não conta (transferência, fatura, aplicação)
           </button>

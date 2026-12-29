@@ -97,7 +97,7 @@ Deno.serve(async (req) => {
       if (tipo === 'gasto') {
         for (const [re, nome] of MAPA_GASTO) if (re.test(catBanco)) return { tipo, categoria_id: catPorNome.get(`gasto:${nome}`) ?? null }
       } else if (/salar|payroll|wage|income/i.test(catBanco)) {
-        return { tipo, categoria_id: catPorNome.get('entrada:Estágio') ?? null }
+        return { tipo, categoria_id: catPorNome.get('entrada:Estágio') ?? catPorNome.get('entrada:Pró-labore') ?? null }
       }
       return { tipo, categoria_id: null } // fica em "A classificar"
     }

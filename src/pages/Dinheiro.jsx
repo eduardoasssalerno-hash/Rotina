@@ -10,6 +10,7 @@ import { dataCurta, deIso, hoje, isoDia, lerValor, MESES, pad, reais } from '../
 import { Botao, Field, Icone, Modal, Segmentos, Vazio, useToast } from '../components/ui.jsx'
 import { Cabecalho } from './Shell.jsx'
 import { chaveCiclo, ciclo, diasSalario, dentro } from '../lib/ciclo.js'
+import { useFinanceiro } from '../lib/perfil.js'
 
 const chaveMes = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`
 
@@ -47,6 +48,7 @@ function useSincronia() {
 
 export default function Dinheiro() {
   const { d } = useDados()
+  const fin = useFinanceiro() // perfil financeiro: sem AP, saldo de todas as contas
   const [aba, setAba] = useState('mes')
   // mês financeiro: do 5º dia útil (salário) até a véspera do 5º dia útil seguinte
   const [mes, setMes] = useState(() => { const [a, m] = chaveCiclo(hoje(), diasSalario(d)).split('-').map(Number); return new Date(a, m - 1, 1) })
@@ -70,7 +72,9 @@ export default function Dinheiro() {
   // o AP continua por mês do calendário
   const maeMes = resumoMae(d.lancamentos.filter((l) => l.dia.startsWith(k)), d.ajustes[0]?.ap_desde || null)[0]
   // saldo da conta do dia a dia (só o Nubank: é por onde passam os gastos, os Pix e o AP) e quanto disso ainda é do AP
-  const contasCorrente = d.contas.filter((c) => c.tipo === 'corrente' && /nubank/i.test(c.banco || ''))
+  const contasCorrente = d.contas.filter((c) => c.tipo === 'corrente' && (fin || /nubank/i.test(c.banco || '')))
+  const cartoes = fin ? d.contas.filter((c) => c.tipo === 'cartao' && c.saldo != null) : []
+  const faturas = cartoes.reduce((t, c) => t + Math.abs(Number(c.saldo || 0)), 0)
   const naConta = contasCorrente.reduce((t, c) => t + Number(c.saldo || 0), 0)
   const faltaAp = Math.max(0, Math.round(resumoMae(d.lancamentos, d.ajustes[0]?.ap_desde || null).reduce((t, m) => t + m.falta, 0) * 100) / 100)
   // dinheiro do AP que já foi separado num investimento (ex.: caixinha marcada como AP)
@@ -92,7 +96,7 @@ export default function Dinheiro() {
       </Cabecalho>
       <div className="barra-sincronia">
         <Segmentos label="Parte do Dinheiro" value={aba} onChange={setAba}
-          options={[{ v: 'mes', label: 'Mês' }, { v: 'mae', label: 'AP' }, { v: 'investimentos', label: 'Investimentos' }, { v: 'contas', label: 'Contas e regras' }]} />
+          options={[{ v: 'mes', label: 'Mês' }, ...(fin ? [] : [{ v: 'mae', label: 'AP' }]), { v: 'investimentos', label: 'Investimentos' }, { v: 'contas', label: 'Contas e regras' }]} />
         {d.conexoes.length > 0 && (
           <span className="sincronia">
             <span className="suave">{d.conexoes.map((c) => c.banco).join(' e ')} · {ultima ? `atualizado ${new Date(ultima).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}` : 'ainda não atualizado'}</span>
@@ -135,7 +139,7 @@ export default function Dinheiro() {
     <div className="tela">
       {cabecalho}
       {d.conexoes.length === 0 && (
-        <div className="info">Para os gastos do Nubank e do BTG entrarem sozinhos, ligue o Open Finance na aba <strong>Contas e regras</strong>.</div>
+        <div className="info">Para os gastos {fin ? 'dos seus bancos' : 'do Nubank e do BTG'} entrarem sozinhos, ligue o Open Finance na aba <strong>Contas e regras</strong>.</div>
       )}
       {semCategoria.length > 0 && (
         <div className="aviso-classificar">
@@ -157,10 +161,17 @@ export default function Dinheiro() {
       {contasCorrente.length > 0 && (
         <div className="cartao saldo-conta">
           <div>
-            <span className="suave">Saldo no Nubank hoje</span>
+            <span className="suave">{fin ? 'Saldo nas contas hoje' : 'Saldo no Nubank hoje'}</span>
             <strong>{reais(naConta)}</strong>
             <span className="suave mini">{atualizadoContas ? `dados do banco de ${new Date(atualizadoContas).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}` : ''}</span>
           </div>
+          {fin && cartoes.length > 0 && (
+            <div className="saldo-conta-seu">
+              <span className="suave">Faturas dos cartões</span>
+              <strong>{reais(faturas)}</strong>
+              <span className="suave mini">{cartoes.map((c) => c.banco).join(', ')}</span>
+            </div>
+          )}
           {faltaAp > 0 && (
             <div className="saldo-conta-seu">
               <span className="suave">Seu, tirando o AP</span>
@@ -216,6 +227,7 @@ export default function Dinheiro() {
 
 function EditorLancamento({ lanc, tipoInicial, aoFechar }) {
   const { d, salvar, apagar } = useDados()
+  const fin = useFinanceiro()
   const [l, setL] = useState(lanc
     ? { ...lanc, valor: Number(lanc.valor).toFixed(2).replace('.', ','), parte_minha: lanc.parte_minha != null ? Number(lanc.parte_minha).toFixed(2).replace('.', ',') : '' }
     : { tipo: tipoInicial || 'gasto', valor: '', dia: isoDia(hoje()), categoria_id: null, descricao: '' })
@@ -272,7 +284,7 @@ function EditorLancamento({ lanc, tipoInicial, aoFechar }) {
             ))}
           </div>
         </div>}
-        {l.tipo !== 'transferencia' && (
+        {!fin && l.tipo !== 'transferencia' && (
           <label className="check-simples"><input type="checkbox" checked={l.grupo === 'mae'} onChange={(e) => muda({ grupo: e.target.checked ? 'mae' : null })} />AP (fica fora das minhas finanças)</label>
         )}
         {l.grupo === 'mae' && l.tipo === 'entrada' && (

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useDados } from '../../lib/dados.jsx'
+import { useFinanceiro } from '../../lib/perfil.js'
 import { supabase } from '../../lib/supabase.js'
 import { dataCurta, deIso, hoje, isoDia, lerValor, pad, reais } from '../../lib/util.js'
 import { Botao, Field, Icone, Modal, Segmentos, Vazio, useToast } from '../ui.jsx'
@@ -433,6 +434,7 @@ function PizzaCarteira({ grupos, total }) {
 // Apelido e "é do AP" de um investimento
 function EditorInvest({ inv, aoFechar }) {
   const { salvar } = useDados()
+  const fin = useFinanceiro()
   const [apelido, setApelido] = useState(inv.apelido || '')
   const [ap, setAp] = useState(inv.grupo === 'mae')
   const [salvando, setSalvando] = useState(false)
@@ -450,7 +452,7 @@ function EditorInvest({ inv, aoFechar }) {
       <form id="form-inv" className="form" onSubmit={enviar}>
         <p className="suave">{inv.nome} · {inv.instituicao} · {reais(inv.saldo)}{inv.partes?.length > 1 ? ` · ${inv.partes.length} aplicações (o apelido vale para todas)` : ''}</p>
         <Field label="Apelido" hint="Ex.: Reserva de emergência, Caixinha da viagem"><input type="text" value={apelido} maxLength={60} placeholder={nomeInvest({ ...inv, apelido: null })} onChange={(e) => setApelido(e.target.value)} autoFocus /></Field>
-        <label className="check-simples"><input type="checkbox" checked={ap} onChange={(e) => setAp(e.target.checked)} /> É dinheiro do AP (fica fora do seu patrimônio)</label>
+        {!fin && <label className="check-simples"><input type="checkbox" checked={ap} onChange={(e) => setAp(e.target.checked)} /> É dinheiro do AP (fica fora do seu patrimônio)</label>}
       </form>
     </Modal>
   )

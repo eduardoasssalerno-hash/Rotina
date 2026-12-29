@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useDados } from '../../lib/dados.jsx'
+import { useFinanceiro } from '../../lib/perfil.js'
 import { reais } from '../../lib/util.js'
 import { Botao, Field, Icone, Vazio } from '../ui.jsx'
 
@@ -11,6 +12,7 @@ const quando = (ts) => (ts ? new Date(ts).toLocaleString('pt-BR', { dateStyle: '
 
 export default function Conexoes() {
   const { d, salvar, apagar } = useDados()
+  const fin = useFinanceiro()
   const [banco, setBanco] = useState('Nubank')
   const [item, setItem] = useState('')
   const [soInv, setSoInv] = useState(false)
@@ -81,7 +83,7 @@ export default function Conexoes() {
           <select value={cat} onChange={(e) => setCat(e.target.value)} aria-label="Categoria da regra">
             <option value="">Categoria…</option>
             {d.categorias.filter((c) => c.ativo).sort((a, b) => a.tipo.localeCompare(b.tipo) || a.ordem - b.ordem).map((c) => <option key={c.id} value={c.id}>{c.tipo === 'entrada' ? 'Entrada: ' : ''}{c.nome}</option>)}
-            <option value="mae">AP</option>
+            {!fin && <option value="mae">AP</option>}
             <option value="transferencia">Não conta (transferência)</option>
           </select>
           <Botao type="submit" disabled={texto.trim().length < 2 || !cat}>Pôr</Botao>

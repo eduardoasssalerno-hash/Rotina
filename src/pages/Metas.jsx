@@ -7,12 +7,19 @@ import { Cabecalho } from './Shell.jsx'
 import MetasCFG from '../components/MetasCFG.jsx'
 import MetasTreino from '../components/MetasTreino.jsx'
 import MetasDinheiro from '../components/MetasDinheiro.jsx'
+import { useFinanceiro } from '../lib/perfil.js'
 
 const num = (v) => Number(v).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const mostra = (m, v) => (m.tipo === 'valor' ? reais(v) : `${num(v)}${m.unidade ? ` ${m.unidade}` : ''}`)
 
 export default function Metas() {
   const { d } = useDados()
+  // perfil financeiro (conta da mãe): só o painel Dinheiro
+  if (useFinanceiro()) return <div className="tela"><Cabecalho titulo="Metas" sub="Dinheiro: carteira, reserva, aportes e despesas" /><MetasDinheiro /></div>
+  return <MetasCompleto d={d} />
+}
+
+function MetasCompleto({ d }) {
   const [editando, setEditando] = useState(null)
   const [somando, setSomando] = useState(null)
   const [aba, setAba] = useState('cfg')
